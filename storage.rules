@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Firebase Storage rules for the Time Sheet Manager.
+//
+// The app authenticates admins against a hashed PIN in Firestore rather than
+// Firebase Auth, so there is no `request.auth` to key off here. These rules
+// therefore constrain *what* can be written rather than *who* writes it:
+// only the company image folders, only images, and only up to 2 MB — which
+// matches the client-side limit in StorageService.
+//
+// The company logo appears on paystubs, so public read is intentional.
+// Nothing sensitive belongs in this bucket.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Only 'logo' — the signature and stamp uploads were removed along with
+    // the paystub layout that used them. Leaving their folders writable
+    // would keep an unauthenticated write endpoint open for images the app
+    // no longer reads.
+    match /company/{folder}/{fileName} {
+      allow read: if true;
+
+      allow write: if request.resource != null
+                   && request.size < 2 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*')
+                   && folder == 'logo';
+
+      allow delete: if true;
+    }
+
+    match /avatars/{fileName} {
+      allow read: if true;
+
+      allow write: if request.resource != null
+                   && request.size < 2 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+
+      allow delete: if true;
+    }
+
+    // Anything outside the company image folders is closed.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

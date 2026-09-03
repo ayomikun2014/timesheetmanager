@@ -1,0 +1,7 @@
+# Excludes non-assertion tooling (e.g. test/paystub_preview_tool_test.dart)
+# from an ordinary `flutter test` run — it renders a sample PDF to disk for
+# visual inspection rather than checking anything, and belongs in the suite
+# only when explicitly requested via `flutter test --tags preview`.
+tags:
+  preview:
+    skip: "Rendering tool, not a check — run explicitly with --tags preview"

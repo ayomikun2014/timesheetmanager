@@ -1,0 +1,14 @@
+{
+  "indexes": [
+    {
+      "_comment": "The notification inbox filters by recipient and sorts by time. An equality filter plus an order-by on a different field needs a composite index; without it the query fails outright and the bell shows an empty inbox.",
+      "collectionGroup": "notifications",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "recipientId", "order": "ASCENDING" },
+        { "fieldPath": "timestamp", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

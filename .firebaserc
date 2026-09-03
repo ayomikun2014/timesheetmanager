@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "osuluxe-com"
+  },
+  "targets": {
+    "osuluxe-com": {
+      "hosting": {
+        "timesheet": [
+          "timesheet-manager"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
