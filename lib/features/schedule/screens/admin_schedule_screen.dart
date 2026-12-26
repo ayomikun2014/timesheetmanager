@@ -243,10 +243,7 @@ class _WorkerScheduleCard extends StatelessWidget {
       context: context,
       builder: (_) => ChangeNotifierProvider<ScheduleProvider>.value(
         value: provider,
-        child: ManageWorkerScheduleDialog(
-          worker: worker,
-          editShift: shift,
-        ),
+        child: ManageWorkerScheduleDialog(worker: worker, editShift: shift),
       ),
     );
 
@@ -280,7 +277,9 @@ class _WorkerScheduleCard extends StatelessWidget {
                 children: [
                   UserAvatar(
                     name: NameUtils.display(worker.username),
-                    imageUrl: worker.photoUrl.isNotEmpty ? worker.photoUrl : null,
+                    imageUrl: worker.photoUrl.isNotEmpty
+                        ? worker.photoUrl
+                        : null,
                     size: 32,
                     fontSize: 13,
                   ),

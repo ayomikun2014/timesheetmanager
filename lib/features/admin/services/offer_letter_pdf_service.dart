@@ -75,7 +75,9 @@ class OfferLetterPdfService {
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
-                        company.name.isNotEmpty ? company.name : 'Workforce Solutions',
+                        company.name.isNotEmpty
+                            ? company.name
+                            : 'Workforce Solutions',
                         style: pw.TextStyle(
                           fontSize: 20,
                           fontWeight: pw.FontWeight.bold,
@@ -85,14 +87,21 @@ class OfferLetterPdfService {
                       if (company.address.isNotEmpty) ...[
                         pw.SizedBox(height: 2),
                         pw.Text(
-                          '${company.address}, ${company.city} ${company.state} ${company.country}'.trim(),
-                          style: pw.TextStyle(fontSize: 9, color: secondaryTextColor),
+                          '${company.address}, ${company.city} ${company.state} ${company.country}'
+                              .trim(),
+                          style: pw.TextStyle(
+                            fontSize: 9,
+                            color: secondaryTextColor,
+                          ),
                         ),
                       ],
                       if (company.taxIdentificationNumber.isNotEmpty)
                         pw.Text(
                           'TIN / EIN: ${company.taxIdentificationNumber}',
-                          style: pw.TextStyle(fontSize: 9, color: secondaryTextColor),
+                          style: pw.TextStyle(
+                            fontSize: 9,
+                            color: secondaryTextColor,
+                          ),
                         ),
                     ],
                   ),
@@ -111,7 +120,10 @@ class OfferLetterPdfService {
                       pw.SizedBox(height: 4),
                       pw.Text(
                         'Date: $issueDate',
-                        style: pw.TextStyle(fontSize: 9.5, color: darkTextColor),
+                        style: pw.TextStyle(
+                          fontSize: 9.5,
+                          color: darkTextColor,
+                        ),
                       ),
                     ],
                   ),
@@ -145,7 +157,9 @@ class OfferLetterPdfService {
                 padding: const pw.EdgeInsets.all(12),
                 decoration: pw.BoxDecoration(
                   color: boxBgColor,
-                  borderRadius: const pw.BorderRadius.all(pw.Radius.circular(6)),
+                  borderRadius: const pw.BorderRadius.all(
+                    pw.Radius.circular(6),
+                  ),
                   border: pw.Border.all(color: boxBorderColor),
                 ),
                 child: pw.Column(
@@ -161,11 +175,36 @@ class OfferLetterPdfService {
                       ),
                     ),
                     pw.SizedBox(height: 8),
-                    _pdfDetailRow('Job Position / Title:', jobTitle, darkTextColor, secondaryTextColor),
-                    _pdfDetailRow('Job Location:', location, darkTextColor, secondaryTextColor),
-                    _pdfDetailRow('Work Schedule / FLSA:', 'Non-Exempt / Hourly Flexible Schedule', darkTextColor, secondaryTextColor),
-                    _pdfDetailRow('Compensation:', compensation, darkTextColor, secondaryTextColor),
-                    _pdfDetailRow('Benefits:', '${company.name.isNotEmpty ? company.name : 'Company'} offers benefits based on eligibility, with documentation provided after hire.', darkTextColor, secondaryTextColor),
+                    _pdfDetailRow(
+                      'Job Position / Title:',
+                      jobTitle,
+                      darkTextColor,
+                      secondaryTextColor,
+                    ),
+                    _pdfDetailRow(
+                      'Job Location:',
+                      location,
+                      darkTextColor,
+                      secondaryTextColor,
+                    ),
+                    _pdfDetailRow(
+                      'Work Schedule / FLSA:',
+                      'Non-Exempt / Hourly Flexible Schedule',
+                      darkTextColor,
+                      secondaryTextColor,
+                    ),
+                    _pdfDetailRow(
+                      'Compensation:',
+                      compensation,
+                      darkTextColor,
+                      secondaryTextColor,
+                    ),
+                    _pdfDetailRow(
+                      'Benefits:',
+                      '${company.name.isNotEmpty ? company.name : 'Company'} offers benefits based on eligibility, with documentation provided after hire.',
+                      darkTextColor,
+                      secondaryTextColor,
+                    ),
                   ],
                 ),
               ),
@@ -173,13 +212,16 @@ class OfferLetterPdfService {
               pw.SizedBox(height: 12),
 
               // Custom Note if available
-              if (cleanCustomNote != null && cleanCustomNote.trim().isNotEmpty) ...[
+              if (cleanCustomNote != null &&
+                  cleanCustomNote.trim().isNotEmpty) ...[
                 pw.Container(
                   width: double.infinity,
                   padding: const pw.EdgeInsets.all(10),
                   decoration: pw.BoxDecoration(
                     color: PdfColor.fromHex('#FFFBE6'),
-                    borderRadius: const pw.BorderRadius.all(pw.Radius.circular(4)),
+                    borderRadius: const pw.BorderRadius.all(
+                      pw.Radius.circular(4),
+                    ),
                     border: pw.Border.all(color: PdfColor.fromHex('#FFE58F')),
                   ),
                   child: pw.Column(
@@ -187,12 +229,19 @@ class OfferLetterPdfService {
                     children: [
                       pw.Text(
                         'Additional Instructions / Notes:',
-                        style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: PdfColor.fromHex('#734A00')),
+                        style: pw.TextStyle(
+                          fontSize: 9,
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColor.fromHex('#734A00'),
+                        ),
                       ),
                       pw.SizedBox(height: 4),
                       pw.Text(
                         cleanCustomNote.trim(),
-                        style: pw.TextStyle(fontSize: 9, color: PdfColor.fromHex('#523A00')),
+                        style: pw.TextStyle(
+                          fontSize: 9,
+                          color: PdfColor.fromHex('#523A00'),
+                        ),
                       ),
                     ],
                   ),
@@ -210,18 +259,30 @@ class OfferLetterPdfService {
               if (siteLink.isNotEmpty) ...[
                 pw.Text(
                   'Workforce Portal & Onboarding Link:',
-                  style: pw.TextStyle(fontSize: 9.5, fontWeight: pw.FontWeight.bold, color: primaryColor),
+                  style: pw.TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: pw.FontWeight.bold,
+                    color: primaryColor,
+                  ),
                 ),
                 pw.Text(
                   siteLink,
-                  style: pw.TextStyle(fontSize: 9, color: accentColor, decoration: pw.TextDecoration.underline),
+                  style: pw.TextStyle(
+                    fontSize: 9,
+                    color: accentColor,
+                    decoration: pw.TextDecoration.underline,
+                  ),
                 ),
                 pw.SizedBox(height: 8),
               ],
 
               pw.Text(
                 '* This offer is contingent upon successful completion of a post-offer, pre-employment background check and reference verification.',
-                style: pw.TextStyle(fontSize: 8.5, fontStyle: pw.FontStyle.italic, color: secondaryTextColor),
+                style: pw.TextStyle(
+                  fontSize: 8.5,
+                  fontStyle: pw.FontStyle.italic,
+                  color: secondaryTextColor,
+                ),
               ),
               pw.SizedBox(height: 6),
 
@@ -240,32 +301,83 @@ class OfferLetterPdfService {
                   pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      pw.Text('Sincerely,', style: pw.TextStyle(fontSize: 9.5, color: darkTextColor)),
+                      pw.Text(
+                        'Sincerely,',
+                        style: pw.TextStyle(
+                          fontSize: 9.5,
+                          color: darkTextColor,
+                        ),
+                      ),
                       pw.SizedBox(height: 28),
                       pw.Container(width: 170, height: 1, color: darkTextColor),
                       pw.SizedBox(height: 4),
-                      pw.Text(company.name.isNotEmpty ? company.name : 'Operations Management', style: pw.TextStyle(fontSize: 9.5, fontWeight: pw.FontWeight.bold, color: darkTextColor)),
-                      pw.Text('People Success & Workforce Operations', style: pw.TextStyle(fontSize: 8.5, color: secondaryTextColor)),
+                      pw.Text(
+                        company.name.isNotEmpty
+                            ? company.name
+                            : 'Operations Management',
+                        style: pw.TextStyle(
+                          fontSize: 9.5,
+                          fontWeight: pw.FontWeight.bold,
+                          color: darkTextColor,
+                        ),
+                      ),
+                      pw.Text(
+                        'People Success & Workforce Operations',
+                        style: pw.TextStyle(
+                          fontSize: 8.5,
+                          color: secondaryTextColor,
+                        ),
+                      ),
                     ],
                   ),
                   pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      pw.Text('Accepted & Acknowledged:', style: pw.TextStyle(fontSize: 9.5, color: darkTextColor)),
+                      pw.Text(
+                        'Accepted & Acknowledged:',
+                        style: pw.TextStyle(
+                          fontSize: 9.5,
+                          color: darkTextColor,
+                        ),
+                      ),
                       pw.SizedBox(height: 28),
                       pw.Row(
                         children: [
-                          pw.Container(width: 130, height: 1, color: darkTextColor),
+                          pw.Container(
+                            width: 130,
+                            height: 1,
+                            color: darkTextColor,
+                          ),
                           pw.SizedBox(width: 10),
-                          pw.Container(width: 50, height: 1, color: darkTextColor),
+                          pw.Container(
+                            width: 50,
+                            height: 1,
+                            color: darkTextColor,
+                          ),
                         ],
                       ),
                       pw.SizedBox(height: 4),
                       pw.Row(
                         children: [
-                          pw.SizedBox(width: 130, child: pw.Text(candidateName, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: darkTextColor))),
+                          pw.SizedBox(
+                            width: 130,
+                            child: pw.Text(
+                              candidateName,
+                              style: pw.TextStyle(
+                                fontSize: 9,
+                                fontWeight: pw.FontWeight.bold,
+                                color: darkTextColor,
+                              ),
+                            ),
+                          ),
                           pw.SizedBox(width: 10),
-                          pw.Text('Date', style: pw.TextStyle(fontSize: 8.5, color: secondaryTextColor)),
+                          pw.Text(
+                            'Date',
+                            style: pw.TextStyle(
+                              fontSize: 8.5,
+                              color: secondaryTextColor,
+                            ),
+                          ),
                         ],
                       ),
                     ],
@@ -281,7 +393,12 @@ class OfferLetterPdfService {
     return pdf.save();
   }
 
-  static pw.Widget _pdfDetailRow(String label, String value, PdfColor darkText, PdfColor secText) {
+  static pw.Widget _pdfDetailRow(
+    String label,
+    String value,
+    PdfColor darkText,
+    PdfColor secText,
+  ) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 5),
       child: pw.Row(
@@ -289,10 +406,20 @@ class OfferLetterPdfService {
         children: [
           pw.SizedBox(
             width: 130,
-            child: pw.Text(label, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: secText)),
+            child: pw.Text(
+              label,
+              style: pw.TextStyle(
+                fontSize: 9,
+                fontWeight: pw.FontWeight.bold,
+                color: secText,
+              ),
+            ),
           ),
           pw.Expanded(
-            child: pw.Text(value, style: pw.TextStyle(fontSize: 9, color: darkText)),
+            child: pw.Text(
+              value,
+              style: pw.TextStyle(fontSize: 9, color: darkText),
+            ),
           ),
         ],
       ),
@@ -322,7 +449,8 @@ class OfferLetterPdfService {
       siteLink: siteLink,
       customNote: customNote,
     );
-    final filename = 'Offer_Letter_${candidateName.replaceAll(RegExp(r'[^\w\s\-]'), '').trim().replaceAll(RegExp(r'\s+'), '_')}.pdf';
+    final filename =
+        'Offer_Letter_${candidateName.replaceAll(RegExp(r'[^\w\s\-]'), '').trim().replaceAll(RegExp(r'\s+'), '_')}.pdf';
     await Printing.sharePdf(bytes: bytes, filename: filename);
   }
 }

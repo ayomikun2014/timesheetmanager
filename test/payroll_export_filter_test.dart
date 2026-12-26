@@ -97,33 +97,29 @@ void main() {
       expect(csv, isNot(contains('Chidi')));
     });
 
-    test(
-      'the totals line covers the exported rows, not the whole run',
-      () {
-        final subset = result.rows.where((r) => r.workerName != 'Chidi')
-            .toList();
+    test('the totals line covers the exported rows, not the whole run', () {
+      final subset = result.rows.where((r) => r.workerName != 'Chidi').toList();
 
-        final csv = PayrollExportService.buildCsv(
-          result: result,
-          rows: subset,
-          weekLabel: 'Week 31',
-        );
+      final csv = PayrollExportService.buildCsv(
+        result: result,
+        rows: subset,
+        weekLabel: 'Week 31',
+      );
 
-        final cells = _totalsLine(csv);
-        final expectedNet = subset.fold<double>(0, (s, r) => s + r.netPayable);
-        final runNet = result.rows.fold<double>(0, (s, r) => s + r.netPayable);
+      final cells = _totalsLine(csv);
+      final expectedNet = subset.fold<double>(0, (s, r) => s + r.netPayable);
+      final runNet = result.rows.fold<double>(0, (s, r) => s + r.netPayable);
 
-        // Net Payable is index 11.
-        final totalNet = _money(cells[11]);
+      // Net Payable is index 11.
+      final totalNet = _money(cells[11]);
 
-        expect(totalNet, closeTo(expectedNet, 0.01));
-        expect(
-          totalNet,
-          isNot(closeTo(runNet, 0.01)),
-          reason: 'a subset total must not equal the full run total',
-        );
-      },
-    );
+      expect(totalNet, closeTo(expectedNet, 0.01));
+      expect(
+        totalNet,
+        isNot(closeTo(runNet, 0.01)),
+        reason: 'a subset total must not equal the full run total',
+      );
+    });
 
     test('a filtered sheet still adds up: gross - fees = net', () {
       final subset = result.rows.take(2).toList();
@@ -184,5 +180,4 @@ void main() {
       expect(_money(cells[11]), 0);
     });
   });
-
 }

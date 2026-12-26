@@ -308,8 +308,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                                   displayName: displayName,
                                 ),
                                 1 => WorkerProfileScreen(
-                                    onNavigateToSettings: () => _select(3),
-                                  ),
+                                  onNavigateToSettings: () => _select(3),
+                                ),
                                 2 => const WorkerPaymentHistoryScreen(),
                                 _ => const WorkerSettingsScreen(),
                               },
@@ -856,7 +856,9 @@ class _DashboardContentState extends State<_DashboardContent> {
                 children: [
                   UserAvatar(
                     name: widget.displayName,
-                    imageUrl: worker.photoUrl.isNotEmpty ? worker.photoUrl : null,
+                    imageUrl: worker.photoUrl.isNotEmpty
+                        ? worker.photoUrl
+                        : null,
                     size: 52,
                     fontSize: 20,
                     showRing: true,
@@ -908,65 +910,65 @@ class _DashboardContentState extends State<_DashboardContent> {
         WorkerScheduleCard(workerId: worker.workerId),
 
         CustomCard(
-            hoverable: false,
-            padding: const EdgeInsets.all(22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const Flexible(
-                      child: Text(
-                        'WEEKLY TIME SHEET',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppTheme.primary,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                        ),
+          hoverable: false,
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Flexible(
+                    child: Text(
+                      'WEEKLY TIME SHEET',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppTheme.primary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    _SubmitButton(
-                      isWeekOpen: isWeekOpen,
-                      onTap: () => _openSubmitDialog(),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 18),
-                _WeekFilterControl(
-                  label: weekRange,
-                  availableWeekIds: provider.availableWeekIds,
-                  selectedWeekId: provider.selectedWeekId,
-                  onSelect: (wId) => provider.setWeekId(worker.workerId, wId),
-                ),
-              ],
-            ),
+                  ),
+                  const SizedBox(width: 8),
+                  _SubmitButton(
+                    isWeekOpen: isWeekOpen,
+                    onTap: () => _openSubmitDialog(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              _WeekFilterControl(
+                label: weekRange,
+                availableWeekIds: provider.availableWeekIds,
+                selectedWeekId: provider.selectedWeekId,
+                onSelect: (wId) => provider.setWeekId(worker.workerId, wId),
+              ),
+            ],
           ),
-          const SizedBox(height: 16),
+        ),
+        const SizedBox(height: 16),
 
-          // Submissions table for the selected week
-          CustomCard(
-            hoverable: false,
-            padding: EdgeInsets.zero,
-            child: provider.isLoading
-                ? const _TableSkeleton()
-                : provider.workerSubmissions.isEmpty
-                    ? _EmptyState(
-                        icon: Icons.assignment_outlined,
-                        title: 'No work submitted for $weekRange yet',
-                        subtitle:
-                            'Tap "Submit Work" to log the jobs you completed this week.',
-                      )
-                    : SubmissionsTable(
-                        submissions: provider.workerSubmissions,
-                        onEdit: _openSubmitDialog,
-                        onDelete: _confirmDelete,
-                      ),
-          ),
+        // Submissions table for the selected week
+        CustomCard(
+          hoverable: false,
+          padding: EdgeInsets.zero,
+          child: provider.isLoading
+              ? const _TableSkeleton()
+              : provider.workerSubmissions.isEmpty
+              ? _EmptyState(
+                  icon: Icons.assignment_outlined,
+                  title: 'No work submitted for $weekRange yet',
+                  subtitle:
+                      'Tap "Submit Work" to log the jobs you completed this week.',
+                )
+              : SubmissionsTable(
+                  submissions: provider.workerSubmissions,
+                  onEdit: _openSubmitDialog,
+                  onDelete: _confirmDelete,
+                ),
+        ),
       ],
     );
 
@@ -1498,7 +1500,10 @@ class _TableSkeleton extends StatelessWidget {
                       children: [
                         const SkeletonLine(widthFactor: 0.4, height: 12),
                         const SizedBox(height: 6),
-                        SkeletonLine(widthFactor: i.isEven ? 0.6 : 0.45, height: 10),
+                        SkeletonLine(
+                          widthFactor: i.isEven ? 0.6 : 0.45,
+                          height: 10,
+                        ),
                       ],
                     ),
                   ),

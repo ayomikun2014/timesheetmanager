@@ -18,11 +18,14 @@ void main() {
       expect(restored.scheduleTimeZone, 'America/New_York');
     });
 
-    test('a document saved before this field existed still defaults safely', () {
-      final restored = CompanyProfileModel.fromMap(const {'name': 'Acme'});
+    test(
+      'a document saved before this field existed still defaults safely',
+      () {
+        final restored = CompanyProfileModel.fromMap(const {'name': 'Acme'});
 
-      expect(restored.scheduleTimeZone, 'Africa/Lagos');
-    });
+        expect(restored.scheduleTimeZone, 'Africa/Lagos');
+      },
+    );
 
     test('copyWith changes only the zone when asked', () {
       const original = CompanyProfileModel(scheduleTimeZone: 'Africa/Lagos');

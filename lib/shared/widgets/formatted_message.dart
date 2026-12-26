@@ -56,8 +56,7 @@ class FormattedMessage extends StatelessWidget {
     if (block.kind == MarkupBlockKind.heading) return 16;
     if (previous.kind == MarkupBlockKind.heading) return 8;
 
-    final bothListItems =
-        _isListItem(block.kind) && _isListItem(previous.kind);
+    final bothListItems = _isListItem(block.kind) && _isListItem(previous.kind);
     return bothListItems ? 7 : 10;
   }
 

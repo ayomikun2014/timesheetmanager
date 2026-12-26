@@ -89,8 +89,7 @@ class ProjectsSettingsSection extends StatelessWidget {
           for (final project in provider.projects) ...[
             _ProjectRow(
               project: project,
-              onEdit: () =>
-                  ProjectEditorDialog.show(context, project: project),
+              onEdit: () => ProjectEditorDialog.show(context, project: project),
               onDelete: () => _confirmDelete(context, project),
             ),
             const SizedBox(height: 10),
@@ -203,10 +202,7 @@ class _ProjectRow extends StatelessWidget {
                     ),
                     if (!project.active) ...[
                       const SizedBox(width: 6),
-                      const _Pill(
-                        label: 'Off',
-                        color: AppTheme.textMuted,
-                      ),
+                      const _Pill(label: 'Off', color: AppTheme.textMuted),
                     ],
                   ],
                 ),

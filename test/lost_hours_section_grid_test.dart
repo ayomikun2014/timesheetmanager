@@ -27,8 +27,16 @@ Future<void> _pump(WidgetTester tester, {required double width}) async {
           child: LostHoursSectionGrid(
             children: [
               Container(key: const Key('card1'), height: 40, color: Colors.red),
-              Container(key: const Key('card2'), height: 40, color: Colors.green),
-              Container(key: const Key('card3'), height: 40, color: Colors.blue),
+              Container(
+                key: const Key('card2'),
+                height: 40,
+                color: Colors.green,
+              ),
+              Container(
+                key: const Key('card3'),
+                height: 40,
+                color: Colors.blue,
+              ),
             ],
           ),
         ),
@@ -120,9 +128,7 @@ void main() {
       expect(tester.getSize(find.byKey(const Key('tall'))).height, 200);
     });
 
-    testWidgets('no overflow at any of the three breakpoints', (
-      tester,
-    ) async {
+    testWidgets('no overflow at any of the three breakpoints', (tester) async {
       for (final width in [1600.0, 900.0, 600.0]) {
         await _pump(tester, width: width);
         expect(tester.takeException(), isNull, reason: 'width=$width');

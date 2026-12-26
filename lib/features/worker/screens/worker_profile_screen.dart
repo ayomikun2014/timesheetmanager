@@ -131,7 +131,9 @@ class WorkerProfileScreen extends StatelessWidget {
 
               // Headline Stats Row (Member Since, Last Week Payment, Total Payment)
               StreamBuilder<List<PaystubModel>>(
-                stream: FirestoreService().streamWorkerPaystubs(worker.workerId),
+                stream: FirestoreService().streamWorkerPaystubs(
+                  worker.workerId,
+                ),
                 builder: (context, snapshot) {
                   final paystubs = snapshot.data ?? [];
                   final totalPayment = paystubs.fold<double>(
@@ -145,8 +147,12 @@ class WorkerProfileScreen extends StatelessWidget {
                   );
 
                   final lastWeekStub =
-                      paystubs.where((p) => p.weekId == lastWeekId).firstOrNull ??
-                      paystubs.where((p) => p.weekId != currentWeekId).firstOrNull;
+                      paystubs
+                          .where((p) => p.weekId == lastWeekId)
+                          .firstOrNull ??
+                      paystubs
+                          .where((p) => p.weekId != currentWeekId)
+                          .firstOrNull;
 
                   final lastWeekPayment =
                       lastWeekStub?.payrollSnapshot.netPay ?? 0.0;
@@ -156,8 +162,12 @@ class WorkerProfileScreen extends StatelessWidget {
                       Expanded(
                         child: StatCard(
                           title: 'Member Since',
-                          value: DateFormat('MMM yyyy').format(worker.createdAt),
-                          subtitle: DateFormat('d MMM yyyy').format(worker.createdAt),
+                          value: DateFormat(
+                            'MMM yyyy',
+                          ).format(worker.createdAt),
+                          subtitle: DateFormat(
+                            'd MMM yyyy',
+                          ).format(worker.createdAt),
                           icon: Icons.calendar_today_rounded,
                           iconColor: AppTheme.accent,
                         ),
@@ -167,7 +177,9 @@ class WorkerProfileScreen extends StatelessWidget {
                         child: StatCard(
                           title: 'Last Week Payment',
                           value: PayrollFormat.naira(lastWeekPayment),
-                          subtitle: lastWeekStub != null ? 'Previous payout' : 'No payout yet',
+                          subtitle: lastWeekStub != null
+                              ? 'Previous payout'
+                              : 'No payout yet',
                           icon: Icons.payments_rounded,
                           iconColor: AppTheme.success,
                         ),
@@ -226,7 +238,8 @@ class WorkerProfileScreen extends StatelessWidget {
                             color: AppTheme.primary,
                             size: 20,
                           ),
-                          onPressed: () => EmploymentProfileDialog.show(context),
+                          onPressed: () =>
+                              EmploymentProfileDialog.show(context),
                         ),
                       ],
                     ),
@@ -368,7 +381,9 @@ class WorkerProfileScreen extends StatelessWidget {
                                     vertical: 3,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppTheme.success.withValues(alpha: 0.2),
+                                    color: AppTheme.success.withValues(
+                                      alpha: 0.2,
+                                    ),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: const Text(
@@ -416,9 +431,11 @@ class WorkerProfileScreen extends StatelessWidget {
   }
 
   static String _formatLocation(WorkerModel worker) {
-    final parts = [worker.city, worker.state, worker.country]
-        .where((p) => p.trim().isNotEmpty)
-        .toList();
+    final parts = [
+      worker.city,
+      worker.state,
+      worker.country,
+    ].where((p) => p.trim().isNotEmpty).toList();
     return parts.isNotEmpty ? parts.join(', ') : 'Not set';
   }
 
@@ -643,10 +660,7 @@ class _ProfileAvatarHeader extends StatefulWidget {
   final WorkerModel worker;
   final String displayName;
 
-  const _ProfileAvatarHeader({
-    required this.worker,
-    required this.displayName,
-  });
+  const _ProfileAvatarHeader({required this.worker, required this.displayName});
 
   @override
   State<_ProfileAvatarHeader> createState() => _ProfileAvatarHeaderState();
@@ -666,10 +680,7 @@ class _ProfileAvatarHeaderState extends State<_ProfileAvatarHeader> {
         return;
       }
 
-      final uploaded = await storage.uploadImage(
-        file: file,
-        folder: 'avatars',
-      );
+      final uploaded = await storage.uploadImage(file: file, folder: 'avatars');
 
       if (!mounted) return;
       final auth = context.read<AuthProvider>();

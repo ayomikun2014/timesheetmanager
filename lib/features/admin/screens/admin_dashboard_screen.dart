@@ -169,8 +169,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                   name: NameUtils.display(sub.username),
                                   imageUrl:
                                       matchedWorker?.photoUrl.isNotEmpty == true
-                                          ? matchedWorker!.photoUrl
-                                          : null,
+                                      ? matchedWorker!.photoUrl
+                                      : null,
                                   size: 32,
                                   fontSize: 12,
                                 ),
@@ -543,8 +543,12 @@ class _AccountRow extends StatelessWidget {
                       '(${data.formattedHours}) / $_targetLabel',
                       style: TextStyle(
                         fontSize: 11.5,
-                        fontWeight: overTarget ? FontWeight.w700 : FontWeight.w400,
-                        color: overTarget ? AppTheme.warning : AppTheme.textSecondary,
+                        fontWeight: overTarget
+                            ? FontWeight.w700
+                            : FontWeight.w400,
+                        color: overTarget
+                            ? AppTheme.warning
+                            : AppTheme.textSecondary,
                       ),
                     ),
                   ],
@@ -628,8 +632,12 @@ class _HeroWeekSelector extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                      color: isSelected ? AppTheme.primary : AppTheme.textPrimary,
+                      fontWeight: isSelected
+                          ? FontWeight.bold
+                          : FontWeight.normal,
+                      color: isSelected
+                          ? AppTheme.primary
+                          : AppTheme.textPrimary,
                     ),
                   ),
                 ),
@@ -639,10 +647,7 @@ class _HeroWeekSelector extends StatelessWidget {
         }).toList();
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: 5,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(AppTheme.pillRadius),
@@ -715,7 +720,8 @@ class _WeeklyPaymentPieChartCard extends StatelessWidget {
     return StreamBuilder<Map<String, Set<String>>>(
       stream: FirestoreService().streamAllPaidWorkerIdsPerWeek(),
       builder: (context, paidSnapshot) {
-        final paidWorkerMap = paidSnapshot.data ?? const <String, Set<String>>{};
+        final paidWorkerMap =
+            paidSnapshot.data ?? const <String, Set<String>>{};
 
         return StreamBuilder<List<PaystubModel>>(
           stream: FirestoreService().streamAllPaystubs(),
@@ -730,136 +736,135 @@ class _WeeklyPaymentPieChartCard extends StatelessWidget {
             final grandTotal = breakdown.grandTotal;
             final unaccountedWorkers = breakdown.unaccountedWorkers;
 
-        return CustomCard(
-          padding: const EdgeInsets.all(20),
-          hoverable: false,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Overall Weekly Payments Breakdown',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  color: AppTheme.textPrimary,
-                  letterSpacing: -0.3,
-                ),
-              ),
-              const SizedBox(height: 2),
-              const Text(
-                'Total paid amounts across all recorded weeks',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppTheme.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 20),
-              Center(
-                child: SizedBox(
-                  width: 200,
-                  height: 200,
-                  child: Stack(
-                    children: [
-                      CustomPaint(
-                        size: const Size(200, 200),
-                        painter: _PieChartPainter(
-                          values: weekData.map((w) => w.amount).toList(),
-                          colors: _palette,
-                        ),
-                      ),
-                      Positioned.fill(
-                        child: Center(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Text(
-                                'Total Paid',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppTheme.textSecondary,
-                                ),
-                              ),
-                              Text(
-                                PayrollFormat.naira(grandTotal),
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppTheme.textPrimary,
-                                  letterSpacing: -0.4,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              if (weekData.isEmpty) ...[
-                const SizedBox(height: 16),
-                const Text(
-                  'No payments recorded yet.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    color: AppTheme.textSecondary,
-                  ),
-                ),
-              ],
-              if (unaccountedWorkers > 0) ...[
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppTheme.warning.withValues(alpha: 0.10),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: AppTheme.warning.withValues(alpha: 0.28),
+            return CustomCard(
+              padding: const EdgeInsets.all(20),
+              hoverable: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Overall Weekly Payments Breakdown',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: AppTheme.textPrimary,
+                      letterSpacing: -0.3,
                     ),
                   ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Icon(
-                        Icons.warning_amber_rounded,
-                        size: 16,
-                        color: AppTheme.warningDark,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          '$unaccountedWorkers marked-paid '
-                          '${unaccountedWorkers == 1 ? 'payment is' : 'payments are'} '
-                          'missing a paystub, so the amount is not included '
-                          'above. The total shown is lower than what was '
-                          'actually paid.',
-                          style: const TextStyle(
-                            fontSize: 11.5,
-                            height: 1.35,
-                            fontWeight: FontWeight.w600,
-                            color: AppTheme.warningDark,
+                  const SizedBox(height: 2),
+                  const Text(
+                    'Total paid amounts across all recorded weeks',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppTheme.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Center(
+                    child: SizedBox(
+                      width: 200,
+                      height: 200,
+                      child: Stack(
+                        children: [
+                          CustomPaint(
+                            size: const Size(200, 200),
+                            painter: _PieChartPainter(
+                              values: weekData.map((w) => w.amount).toList(),
+                              colors: _palette,
+                            ),
                           ),
+                          Positioned.fill(
+                            child: Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Text(
+                                    'Total Paid',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppTheme.textSecondary,
+                                    ),
+                                  ),
+                                  Text(
+                                    PayrollFormat.naira(grandTotal),
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppTheme.textPrimary,
+                                      letterSpacing: -0.4,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (weekData.isEmpty) ...[
+                    const SizedBox(height: 16),
+                    const Text(
+                      'No payments recorded yet.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: AppTheme.textSecondary,
+                      ),
+                    ),
+                  ],
+                  if (unaccountedWorkers > 0) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppTheme.warning.withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: AppTheme.warning.withValues(alpha: 0.28),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              ],
-            ],
-          ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.warning_amber_rounded,
+                            size: 16,
+                            color: AppTheme.warningDark,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              '$unaccountedWorkers marked-paid '
+                              '${unaccountedWorkers == 1 ? 'payment is' : 'payments are'} '
+                              'missing a paystub, so the amount is not included '
+                              'above. The total shown is lower than what was '
+                              'actually paid.',
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                height: 1.35,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.warningDark,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
         );
       },
     );
-  },
-);
   }
 }
-
 
 class _PieChartPainter extends CustomPainter {
   final List<double> values;
@@ -907,4 +912,3 @@ class _PieChartPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _PieChartPainter oldDelegate) => true;
 }
-

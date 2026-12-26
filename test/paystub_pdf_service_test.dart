@@ -10,19 +10,17 @@ import 'package:timesheetmanager/features/payroll/services/paystub_pdf_service.d
 /// — an empty path means `_tryLoadImage` short-circuits before it would call
 /// the SDK.
 
-CompanyProfileModel _company({
-  bool complete = true,
-  String currency = 'NGN',
-}) => CompanyProfileModel(
-  name: complete ? 'Acme Logistics Ltd' : '',
-  address: '12 Marina Road',
-  city: 'Lagos',
-  state: 'Lagos',
-  country: 'Nigeria',
-  postalCode: '100001',
-  taxIdentificationNumber: '12-3456789',
-  currency: currency,
-);
+CompanyProfileModel _company({bool complete = true, String currency = 'NGN'}) =>
+    CompanyProfileModel(
+      name: complete ? 'Acme Logistics Ltd' : '',
+      address: '12 Marina Road',
+      city: 'Lagos',
+      state: 'Lagos',
+      country: 'Nigeria',
+      postalCode: '100001',
+      taxIdentificationNumber: '12-3456789',
+      currency: currency,
+    );
 
 PaystubEmployeeSnapshot _employee({String name = 'Bishop Okafor'}) =>
     PaystubEmployeeSnapshot(
@@ -193,10 +191,7 @@ void main() {
         PaystubPdfService.numberToWords(125000),
         'One Hundred Twenty-Five Thousand',
       );
-      expect(
-        PaystubPdfService.numberToWords(1001),
-        'One Thousand And One',
-      );
+      expect(PaystubPdfService.numberToWords(1001), 'One Thousand And One');
     });
 
     test('millions', () {
@@ -237,7 +232,11 @@ void main() {
 
     test('the unit names follow the currency', () {
       expect(
-        PaystubPdfService.amountInWords(12.34, unit: 'Dollars', subUnit: 'Cents'),
+        PaystubPdfService.amountInWords(
+          12.34,
+          unit: 'Dollars',
+          subUnit: 'Cents',
+        ),
         'Twelve Dollars And Thirty-Four Cents Only',
       );
     });
@@ -248,15 +247,21 @@ void main() {
       expect(PaystubPdfService.money(1314.82, 'NGN'), '₦1,314.82');
     });
 
-    test('a blank currency falls back to naira rather than printing nothing', () {
-      expect(PaystubPdfService.money(1314.82, ''), '₦1,314.82');
-    });
+    test(
+      'a blank currency falls back to naira rather than printing nothing',
+      () {
+        expect(PaystubPdfService.money(1314.82, ''), '₦1,314.82');
+      },
+    );
 
-    test('an unknown currency prefixes its code instead of guessing a symbol', () {
-      // Printing a ₦ next to an amount recorded in another currency would
-      // misstate what was actually paid.
-      expect(PaystubPdfService.money(1314.82, 'KES'), 'KES 1,314.82');
-    });
+    test(
+      'an unknown currency prefixes its code instead of guessing a symbol',
+      () {
+        // Printing a ₦ next to an amount recorded in another currency would
+        // misstate what was actually paid.
+        expect(PaystubPdfService.money(1314.82, 'KES'), 'KES 1,314.82');
+      },
+    );
   });
 
   group('Statement arithmetic', () {

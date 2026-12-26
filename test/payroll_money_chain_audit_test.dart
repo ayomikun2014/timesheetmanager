@@ -265,9 +265,9 @@ void main() {
           0.0,
           // A fee larger than the share is capped by netPayable's floor, so
           // only what could actually be withheld counts here.
-          (s, row) => s + (row.deductionFee > row.salary
-              ? row.salary
-              : row.deductionFee),
+          (s, row) =>
+              s +
+              (row.deductionFee > row.salary ? row.salary : row.deductionFee),
         );
 
         expect(

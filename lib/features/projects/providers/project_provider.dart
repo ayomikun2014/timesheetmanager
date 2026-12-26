@@ -102,9 +102,7 @@ class ProjectProvider extends ChangeNotifier {
   /// keep its own name while being edited.
   bool nameExists(String name, {String? exceptId}) {
     final slug = ProjectModel.slugify(name);
-    return _projects.any(
-      (p) => p.projectId == slug && p.projectId != exceptId,
-    );
+    return _projects.any((p) => p.projectId == slug && p.projectId != exceptId);
   }
 
   /// Saves a project. Returns false and sets [errorMessage] on failure, so

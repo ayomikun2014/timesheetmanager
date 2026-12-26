@@ -32,6 +32,7 @@ class FirestoreService implements AbstractDatabaseService {
       _appDoc.collection('weekly_submissions');
   CollectionReference get _settingsRef => _appDoc.collection('settings');
   CollectionReference get _logsRef => _appDoc.collection('logs');
+
   /// One document per week holding the admin's in-progress payroll figures.
   CollectionReference get _payrollInputsRef =>
       _appDoc.collection('payroll_inputs');
@@ -393,9 +394,6 @@ class FirestoreService implements AbstractDatabaseService {
         )
         .toList();
   }
-
-
-
 
   static Set<String> _paidIdsFrom(Map<String, dynamic>? data) {
     final paid = data?['paidWorkerIds'];
@@ -942,15 +940,11 @@ class FirestoreService implements AbstractDatabaseService {
   static List<ProjectModel> _projectsFrom(QuerySnapshot snapshot) {
     final list = snapshot.docs
         .map(
-          (doc) => ProjectModel.fromMap(
-            doc.data() as Map<String, dynamic>,
-            doc.id,
-          ),
+          (doc) =>
+              ProjectModel.fromMap(doc.data() as Map<String, dynamic>, doc.id),
         )
         .toList();
-    list.sort(
-      (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-    );
+    list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
     return list;
   }
 
@@ -1055,16 +1049,17 @@ class FirestoreService implements AbstractDatabaseService {
   Future<void> _syncProjectsListSetting() async {
     try {
       final snapshot = await _projectsRef.get();
-      final names = snapshot.docs
-          .map(
-            (doc) =>
-                ((doc.data() as Map<String, dynamic>)['name'] as String?)
-                    ?.trim() ??
-                '',
-          )
-          .where((name) => name.isNotEmpty)
-          .toList()
-        ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+      final names =
+          snapshot.docs
+              .map(
+                (doc) =>
+                    ((doc.data() as Map<String, dynamic>)['name'] as String?)
+                        ?.trim() ??
+                    '',
+              )
+              .where((name) => name.isNotEmpty)
+              .toList()
+            ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
       if (names.isEmpty) return;
       await _settingsRef.doc('app').set({
         'projectsList': names,

@@ -1,17 +1,34 @@
-# timesheetmanager
+# TimeSheetManager
 
-A new Flutter project.
+A workforce time tracking, scheduling, and payroll management app built with Flutter and Firebase.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Worker Portal:** Submit work logs and job hours, view shift schedules, track payment history, and manage banking/employment profiles.
+- **Admin Dashboard:** Review worker submissions, manage projects and pay periods, schedule shifts, and send company-wide broadcasts.
+- **Payroll & Reporting:** Calculate weekly payouts and lost hours, generate PDF paystubs and offer letters, and export payroll reports to Excel.
+- **Notifications:** Real-time alerts and web push notifications via Firebase Cloud Messaging.
 
-A few resources to get you started if this is your first Flutter project:
+## Tech Stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Frontend:** Flutter, Dart, Provider
+- **Backend:** Firebase (Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Messaging)
+- **Exports:** `pdf`, `printing`, `excel`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Setup
+
+1. Clone the repository and install dependencies:
+   ```bash
+   flutter pub get
+   ```
+
+2. Configure environment variables:
+   ```bash
+   cp .env.example .env
+   ```
+   Fill in your `FIREBASE_WEB_API_KEY` in `.env`, and update the placeholder `apiKey` in `web/firebase-messaging-sw.js` with your Firebase web API key if using web push notifications.
+
+3. Run the app:
+   ```bash
+   flutter run --dart-define-from-file=.env
+   ```

@@ -96,8 +96,7 @@ class PayrollExportService {
   static _ExportTotals _totalsOf(
     List<PayrollEmployeeResult> rows,
     PayrollCalculationResult result,
-  ) =>
-      _ExportTotals.from(rows, result);
+  ) => _ExportTotals.from(rows, result);
 
   static String _safeFilePart(String value) =>
       value.replaceAll(RegExp(r'[^A-Za-z0-9_\-]'), '_');
@@ -186,18 +185,71 @@ class PayrollExportService {
       ..writeln(line(['Payroll Summary']))
       ..writeln(line(['Metric', 'Value']))
       ..writeln(line(['Total Workers', '${summary.totalWorkers}']))
-      ..writeln(line(['Salary Pool (USD)', summary.salaryPoolUsd.toStringAsFixed(2)]))
-      ..writeln(line(['Exchange Rate', summary.exchangeRate.toStringAsFixed(2)]))
-      ..writeln(line(['Salary Pool (NGN)', PayrollFormat.nairaPlain(summary.salaryPoolNgn)]))
-      ..writeln(line(['Total Worked Hours', PayrollFormat.hours(summary.totalActualHours)]))
-      ..writeln(line(['Total Uncleared Hours', PayrollFormat.hours(result.input?.totalUnclearedHours ?? summary.totalLostHours)]))
-      ..writeln(line(['Total Fixed Lost Hours', PayrollFormat.hours(summary.totalFixedLostHours)]))
-      ..writeln(line(['Remaining Lost Hours', PayrollFormat.hours(summary.remainingLostHours)]))
-      ..writeln(line(['Total Lost Hours', PayrollFormat.hours(summary.totalLostHours)]))
-      ..writeln(line(['Total Net Paid Hours', PayrollFormat.hours(summary.totalNetHours)]))
-      ..writeln(line(['Total Gross Salary', PayrollFormat.nairaPlain(summary.totalAllocatedSalary)]))
-      ..writeln(line(['Total Deduction Fees', PayrollFormat.nairaPlain(totals.deductionFee)]))
-      ..writeln(line(['Total Net Payable', PayrollFormat.nairaPlain(totals.netPayable)]));
+      ..writeln(
+        line(['Salary Pool (USD)', summary.salaryPoolUsd.toStringAsFixed(2)]),
+      )
+      ..writeln(
+        line(['Exchange Rate', summary.exchangeRate.toStringAsFixed(2)]),
+      )
+      ..writeln(
+        line([
+          'Salary Pool (NGN)',
+          PayrollFormat.nairaPlain(summary.salaryPoolNgn),
+        ]),
+      )
+      ..writeln(
+        line([
+          'Total Worked Hours',
+          PayrollFormat.hours(summary.totalActualHours),
+        ]),
+      )
+      ..writeln(
+        line([
+          'Total Uncleared Hours',
+          PayrollFormat.hours(
+            result.input?.totalUnclearedHours ?? summary.totalLostHours,
+          ),
+        ]),
+      )
+      ..writeln(
+        line([
+          'Total Fixed Lost Hours',
+          PayrollFormat.hours(summary.totalFixedLostHours),
+        ]),
+      )
+      ..writeln(
+        line([
+          'Remaining Lost Hours',
+          PayrollFormat.hours(summary.remainingLostHours),
+        ]),
+      )
+      ..writeln(
+        line(['Total Lost Hours', PayrollFormat.hours(summary.totalLostHours)]),
+      )
+      ..writeln(
+        line([
+          'Total Net Paid Hours',
+          PayrollFormat.hours(summary.totalNetHours),
+        ]),
+      )
+      ..writeln(
+        line([
+          'Total Gross Salary',
+          PayrollFormat.nairaPlain(summary.totalAllocatedSalary),
+        ]),
+      )
+      ..writeln(
+        line([
+          'Total Deduction Fees',
+          PayrollFormat.nairaPlain(totals.deductionFee),
+        ]),
+      )
+      ..writeln(
+        line([
+          'Total Net Payable',
+          PayrollFormat.nairaPlain(totals.netPayable),
+        ]),
+      );
 
     return buffer.toString();
   }
@@ -403,7 +455,8 @@ class PayrollExportService {
     final employees = result.employees;
 
     for (final row in exported) {
-      final isExcluded = input?.excludedWorkerIds.contains(row.workerId) ?? false;
+      final isExcluded =
+          input?.excludedWorkerIds.contains(row.workerId) ?? false;
       final removedList = input?.removedAccounts[row.workerId];
 
       PayrollEmployeeInput? empInput;
@@ -426,7 +479,8 @@ class PayrollExportService {
         removedStr = formatted.join('; ');
       }
 
-      final eligibleHours = empInput?.eligibleHours(removedList) ?? row.actualHours;
+      final eligibleHours =
+          empInput?.eligibleHours(removedList) ?? row.actualHours;
 
       writeRow([
         TextCellValue(row.workerName),
@@ -471,20 +525,62 @@ class PayrollExportService {
     writeRow([]);
     writeRow([]);
     writeRow([TextCellValue('Payroll Summary')], style: titleStyle);
-    writeRow([TextCellValue('Metric'), TextCellValue('Value')], style: headerStyle);
-    writeRow([TextCellValue('Total Workers'), IntCellValue(summary.totalWorkers)]);
-    writeRow([TextCellValue('Salary Pool (USD)'), DoubleCellValue(summary.salaryPoolUsd)]);
-    writeRow([TextCellValue('Exchange Rate'), DoubleCellValue(summary.exchangeRate)]);
-    writeRow([TextCellValue('Salary Pool (NGN)'), DoubleCellValue(summary.salaryPoolNgn)]);
-    writeRow([TextCellValue('Total Worked Hours'), DoubleCellValue(_round2(summary.totalActualHours))]);
-    writeRow([TextCellValue('Total Uncleared Hours'), DoubleCellValue(_round2(uncleared))]);
-    writeRow([TextCellValue('Total Fixed Lost Hours'), DoubleCellValue(_round2(summary.totalFixedLostHours))]);
-    writeRow([TextCellValue('Remaining Lost Hours'), DoubleCellValue(_round2(summary.remainingLostHours))]);
-    writeRow([TextCellValue('Total Lost Hours'), DoubleCellValue(_round2(summary.totalLostHours))]);
-    writeRow([TextCellValue('Total Paid Net Hours'), DoubleCellValue(_round2(summary.totalNetHours))]);
-    writeRow([TextCellValue('Total Gross Salary'), DoubleCellValue(summary.totalAllocatedSalary)]);
-    writeRow([TextCellValue('Total Deduction Fees'), DoubleCellValue(_round2(excelTotals.deductionFee))]);
-    writeRow([TextCellValue('Total Net Payable'), DoubleCellValue(_round2(excelTotals.netPayable))]);
+    writeRow([
+      TextCellValue('Metric'),
+      TextCellValue('Value'),
+    ], style: headerStyle);
+    writeRow([
+      TextCellValue('Total Workers'),
+      IntCellValue(summary.totalWorkers),
+    ]);
+    writeRow([
+      TextCellValue('Salary Pool (USD)'),
+      DoubleCellValue(summary.salaryPoolUsd),
+    ]);
+    writeRow([
+      TextCellValue('Exchange Rate'),
+      DoubleCellValue(summary.exchangeRate),
+    ]);
+    writeRow([
+      TextCellValue('Salary Pool (NGN)'),
+      DoubleCellValue(summary.salaryPoolNgn),
+    ]);
+    writeRow([
+      TextCellValue('Total Worked Hours'),
+      DoubleCellValue(_round2(summary.totalActualHours)),
+    ]);
+    writeRow([
+      TextCellValue('Total Uncleared Hours'),
+      DoubleCellValue(_round2(uncleared)),
+    ]);
+    writeRow([
+      TextCellValue('Total Fixed Lost Hours'),
+      DoubleCellValue(_round2(summary.totalFixedLostHours)),
+    ]);
+    writeRow([
+      TextCellValue('Remaining Lost Hours'),
+      DoubleCellValue(_round2(summary.remainingLostHours)),
+    ]);
+    writeRow([
+      TextCellValue('Total Lost Hours'),
+      DoubleCellValue(_round2(summary.totalLostHours)),
+    ]);
+    writeRow([
+      TextCellValue('Total Paid Net Hours'),
+      DoubleCellValue(_round2(summary.totalNetHours)),
+    ]);
+    writeRow([
+      TextCellValue('Total Gross Salary'),
+      DoubleCellValue(summary.totalAllocatedSalary),
+    ]);
+    writeRow([
+      TextCellValue('Total Deduction Fees'),
+      DoubleCellValue(_round2(excelTotals.deductionFee)),
+    ]);
+    writeRow([
+      TextCellValue('Total Net Payable'),
+      DoubleCellValue(_round2(excelTotals.netPayable)),
+    ]);
 
     final encoded = workbook.encode();
     return Uint8List.fromList(encoded ?? <int>[]);
@@ -818,17 +914,37 @@ class PayrollExportService {
               ['Salary Pool (USD)', summary.salaryPoolUsd.toStringAsFixed(2)],
               ['Exchange Rate', PayrollFormat.rate(summary.exchangeRate)],
               ['Salary Pool (NGN)', PayrollFormat.naira(summary.salaryPoolNgn)],
-              ['Total Worked Hours', PayrollFormat.hours(summary.totalActualHours)],
+              [
+                'Total Worked Hours',
+                PayrollFormat.hours(summary.totalActualHours),
+              ],
               [
                 'Total Uncleared Hours',
-                PayrollFormat.hours(result.input?.totalUnclearedHours ?? summary.totalLostHours),
+                PayrollFormat.hours(
+                  result.input?.totalUnclearedHours ?? summary.totalLostHours,
+                ),
               ],
-              ['Total Fixed Lost Hours', PayrollFormat.hours(summary.totalFixedLostHours)],
-              ['Remaining Lost Hours', PayrollFormat.hours(summary.remainingLostHours)],
+              [
+                'Total Fixed Lost Hours',
+                PayrollFormat.hours(summary.totalFixedLostHours),
+              ],
+              [
+                'Remaining Lost Hours',
+                PayrollFormat.hours(summary.remainingLostHours),
+              ],
               ['Total Lost Hours', PayrollFormat.hours(summary.totalLostHours)],
-              ['Total Net Paid Hours', PayrollFormat.hours(summary.totalNetHours)],
-              ['Total Gross Salary', PayrollFormat.naira(summary.totalAllocatedSalary)],
-              ['Total Deduction Fees', PayrollFormat.naira(pdfTotals.deductionFee)],
+              [
+                'Total Net Paid Hours',
+                PayrollFormat.hours(summary.totalNetHours),
+              ],
+              [
+                'Total Gross Salary',
+                PayrollFormat.naira(summary.totalAllocatedSalary),
+              ],
+              [
+                'Total Deduction Fees',
+                PayrollFormat.naira(pdfTotals.deductionFee),
+              ],
               ['Total Net Payable', PayrollFormat.naira(pdfTotals.netPayable)],
             ],
             border: pw.TableBorder.all(color: hairline, width: 0.5),
@@ -935,14 +1051,13 @@ class PayrollExportService {
       onLayout: (format) => buildPdf(
         result: result,
         rows: rows,
-          weekLabel: weekLabel,
+        weekLabel: weekLabel,
         adminName: adminName,
         companyName: companyName,
       ),
     );
   }
 }
-
 
 /// Column totals for exactly the rows written to an export.
 class _ExportTotals {

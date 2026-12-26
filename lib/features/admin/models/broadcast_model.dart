@@ -69,7 +69,8 @@ class BroadcastModel {
       id: docId ?? (map['id'] as String? ?? ''),
       title: map['title'] as String? ?? '',
       content: map['content'] as String? ?? '',
-      displayType: map['displayType'] as String? ?? BroadcastDisplayType.oneTime,
+      displayType:
+          map['displayType'] as String? ?? BroadcastDisplayType.oneTime,
       priority: map['priority'] as String? ?? BroadcastPriority.normal,
       isActive: map['isActive'] as bool? ?? true,
       createdAt: parseDate(map['createdAt']),

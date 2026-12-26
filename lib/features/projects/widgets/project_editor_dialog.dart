@@ -25,7 +25,10 @@ class ProjectEditorDialog extends StatefulWidget {
   const ProjectEditorDialog({super.key, this.project});
 
   /// Returns true when a project was saved.
-  static Future<bool> show(BuildContext context, {ProjectModel? project}) async {
+  static Future<bool> show(
+    BuildContext context, {
+    ProjectModel? project,
+  }) async {
     final saved = await showDialog<bool>(
       context: context,
       builder: (_) => ProjectEditorDialog(project: project),
@@ -283,9 +286,7 @@ class _ProjectEditorDialogState extends State<ProjectEditorDialog> {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            DateFormat(
-                              'EEEE d MMMM y',
-                            ).format(_anchorMonday),
+                            DateFormat('EEEE d MMMM y').format(_anchorMonday),
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
@@ -351,10 +352,7 @@ class _ProjectEditorDialogState extends State<ProjectEditorDialog> {
                   onChanged: (value) => setState(() => _active = value),
                   title: const Text(
                     'Available to workers',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                   ),
                   subtitle: const Text(
                     'Turn off to retire the project. Its history and payroll '
@@ -415,7 +413,9 @@ class _CycleOption extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: selected ? accent.withValues(alpha: 0.10) : AppTheme.surfaceAlt,
+          color: selected
+              ? accent.withValues(alpha: 0.10)
+              : AppTheme.surfaceAlt,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: selected ? accent : AppTheme.cardBorder,

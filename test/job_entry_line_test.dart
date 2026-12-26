@@ -11,7 +11,9 @@ import 'package:timesheetmanager/features/worker/models/job_submission_model.dar
 /// stops the breakdown from contradicting the totals above it.
 Future<void> _pump(WidgetTester tester, JobEntry entry) async {
   await tester.pumpWidget(
-    MaterialApp(home: Scaffold(body: JobEntryLine(entry: entry))),
+    MaterialApp(
+      home: Scaffold(body: JobEntryLine(entry: entry)),
+    ),
   );
 }
 
@@ -53,18 +55,15 @@ void main() {
       expect(find.text('30m'), findsOneWidget);
     });
 
-    testWidgets(
-      'a second, differently-rated batch computes its own subtotal '
-      'independent of the first',
-      (tester) async {
-        // The real-world case that motivated this: 20 jobs at 5m, then 10
-        // more at 20m on the same submission — two very different rates.
-        await _pump(tester, const JobEntry(jobs: 10, minutesPerJob: 20));
+    testWidgets('a second, differently-rated batch computes its own subtotal '
+        'independent of the first', (tester) async {
+      // The real-world case that motivated this: 20 jobs at 5m, then 10
+      // more at 20m on the same submission — two very different rates.
+      await _pump(tester, const JobEntry(jobs: 10, minutesPerJob: 20));
 
-        expect(find.textContaining('10 jobs'), findsOneWidget);
-        expect(find.textContaining('20m each'), findsOneWidget);
-        expect(find.text('3h 20m'), findsOneWidget); // 200 minutes
-      },
-    );
+      expect(find.textContaining('10 jobs'), findsOneWidget);
+      expect(find.textContaining('20m each'), findsOneWidget);
+      expect(find.text('3h 20m'), findsOneWidget); // 200 minutes
+    });
   });
 }

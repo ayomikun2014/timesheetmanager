@@ -38,7 +38,10 @@ void main() {
     test('handles bold at the very start of a line', () {
       final spans = MessageMarkup.parseInline('**Do not click "Submit"** yet.');
 
-      expect(spans.first, const MarkupSpan('Do not click "Submit"', bold: true));
+      expect(
+        spans.first,
+        const MarkupSpan('Do not click "Submit"', bold: true),
+      );
       expect(spans.last, const MarkupSpan(' yet.'));
     });
 

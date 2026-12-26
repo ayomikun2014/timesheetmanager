@@ -26,7 +26,10 @@ class AuthProvider extends ChangeNotifier {
   }
 
   /// Helper to ensure loading indicator is smoothly visible for a minimum duration
-  Future<T> _withLoading<T>(Future<T> Function() action, {int minDelayMs = 500}) async {
+  Future<T> _withLoading<T>(
+    Future<T> Function() action, {
+    int minDelayMs = 500,
+  }) async {
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();

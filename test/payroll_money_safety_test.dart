@@ -130,8 +130,6 @@ void main() {
       );
     });
 
-
-
     test('an indivisible pool still reconciles to the last kobo', () {
       // 3 equal workers, ₦0.01 — cannot be split evenly.
       final r = PayrollCalculator.calculate(

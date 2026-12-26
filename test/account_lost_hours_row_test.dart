@@ -32,14 +32,20 @@ void main() {
       expect(find.text('Remove from lost hours'), findsOneWidget);
     });
 
-    testWidgets('shows unchecked state when isRemoved is false', (tester) async {
+    testWidgets('shows unchecked state when isRemoved is false', (
+      tester,
+    ) async {
       await _pump(tester, isRemoved: false);
       expect(_checkbox(tester).value, isFalse);
     });
 
     testWidgets('triggers onRemovedChanged callback on tap', (tester) async {
       bool? toggled;
-      await _pump(tester, isRemoved: false, onRemovedChanged: (v) => toggled = v);
+      await _pump(
+        tester,
+        isRemoved: false,
+        onRemovedChanged: (v) => toggled = v,
+      );
 
       await tester.tap(find.text('Remove from lost hours'));
       await tester.pump();

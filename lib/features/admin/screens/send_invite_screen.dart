@@ -24,9 +24,13 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _titleController = TextEditingController(text: 'Search Quality Rater');
-  final _locationController = TextEditingController(text: 'Home Office (Remote)');
+  final _locationController = TextEditingController(
+    text: 'Home Office (Remote)',
+  );
   final _compensationController = TextEditingController();
-  final _siteLinkController = TextEditingController(text: 'https://timesheetmanager.app');
+  final _siteLinkController = TextEditingController(
+    text: 'https://timesheetmanager.app',
+  );
   final _customNoteController = TextEditingController();
 
   DateTime _startDate = DateTime.now().add(const Duration(days: 2));
@@ -99,7 +103,10 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                   Expanded(
                     child: Row(
                       children: [
-                        const Icon(Icons.picture_as_pdf_rounded, color: AppTheme.primary),
+                        const Icon(
+                          Icons.picture_as_pdf_rounded,
+                          color: AppTheme.primary,
+                        ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -162,7 +169,9 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
         : '\$14.50 per hour';
     final link = _siteLinkController.text.trim();
     final note = _customNoteController.text.trim();
-    final companyName = company.name.isNotEmpty ? company.name : 'Workforce Solutions';
+    final companyName = company.name.isNotEmpty
+        ? company.name
+        : 'Workforce Solutions';
 
     setState(() => _sending = true);
 
@@ -241,7 +250,8 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
         await showWebAlert(
           context,
           title: 'Error',
-          message: 'An error occurred while generating or dispatching the offer letter: $e',
+          message:
+              'An error occurred while generating or dispatching the offer letter: $e',
           type: AlertType.error,
         );
       }
@@ -257,7 +267,9 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
           stream: _db.streamCompanyProfile(),
           builder: (context, companySnap) {
             final company = companySnap.data ?? const CompanyProfileModel();
-            final defaultComp = company.currency == 'NGN' ? '₦2,500.00 per hour' : '\$14.50 per hour';
+            final defaultComp = company.currency == 'NGN'
+                ? '₦2,500.00 per hour'
+                : '\$14.50 per hour';
 
             if (_compensationController.text.isEmpty) {
               _compensationController.text = defaultComp;
@@ -344,7 +356,11 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.business_rounded, color: AppTheme.primary, size: 20),
+                              const Icon(
+                                Icons.business_rounded,
+                                color: AppTheme.primary,
+                                size: 20,
+                              ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Column(
@@ -390,7 +406,9 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                                     icon: Icons.person_rounded,
                                   ),
                                   validator: (val) =>
-                                      val == null || val.trim().isEmpty ? 'Enter candidate name' : null,
+                                      val == null || val.trim().isEmpty
+                                      ? 'Enter candidate name'
+                                      : null,
                                 ),
                                 const SizedBox(height: 18),
 
@@ -406,7 +424,8 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                                     if (val == null || val.trim().isEmpty) {
                                       return 'Enter email address';
                                     }
-                                    if (!val.contains('@')) return 'Enter a valid email address';
+                                    if (!val.contains('@'))
+                                      return 'Enter a valid email address';
                                     return null;
                                   },
                                 ),
@@ -420,7 +439,9 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                                     icon: Icons.badge_rounded,
                                   ),
                                   validator: (val) =>
-                                      val == null || val.trim().isEmpty ? 'Enter job position' : null,
+                                      val == null || val.trim().isEmpty
+                                      ? 'Enter job position'
+                                      : null,
                                 ),
                                 const SizedBox(height: 18),
 
@@ -432,7 +453,9 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                                     icon: Icons.payments_rounded,
                                   ),
                                   validator: (val) =>
-                                      val == null || val.trim().isEmpty ? 'Enter compensation rate' : null,
+                                      val == null || val.trim().isEmpty
+                                      ? 'Enter compensation rate'
+                                      : null,
                                 ),
                               ],
                             );
@@ -445,19 +468,30 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                                   onTap: _selectStartDate,
                                   borderRadius: BorderRadius.circular(10),
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                      vertical: 14,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: AppTheme.surfaceAlt,
                                       borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(color: AppTheme.cardBorder),
+                                      border: Border.all(
+                                        color: AppTheme.cardBorder,
+                                      ),
                                     ),
                                     child: Row(
                                       children: [
-                                        const Icon(Icons.event_available_rounded, color: AppTheme.primary, size: 20),
+                                        const Icon(
+                                          Icons.event_available_rounded,
+                                          color: AppTheme.primary,
+                                          size: 20,
+                                        ),
                                         const SizedBox(width: 12),
                                         Expanded(
                                           child: Text(
-                                            DateFormat('EEEE, MMMM d, yyyy').format(_startDate),
+                                            DateFormat(
+                                              'EEEE, MMMM d, yyyy',
+                                            ).format(_startDate),
                                             overflow: TextOverflow.ellipsis,
                                             maxLines: 1,
                                             style: const TextStyle(
@@ -468,7 +502,11 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                                           ),
                                         ),
                                         const SizedBox(width: 8),
-                                        const Icon(Icons.edit_calendar_rounded, color: AppTheme.textMuted, size: 18),
+                                        const Icon(
+                                          Icons.edit_calendar_rounded,
+                                          color: AppTheme.textMuted,
+                                          size: 18,
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -483,11 +521,15 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                                     icon: Icons.location_on_rounded,
                                   ),
                                   validator: (val) =>
-                                      val == null || val.trim().isEmpty ? 'Enter work location' : null,
+                                      val == null || val.trim().isEmpty
+                                      ? 'Enter work location'
+                                      : null,
                                 ),
                                 const SizedBox(height: 18),
 
-                                _buildFieldLabel('Workforce Portal & Onboarding Link'),
+                                _buildFieldLabel(
+                                  'Workforce Portal & Onboarding Link',
+                                ),
                                 TextFormField(
                                   controller: _siteLinkController,
                                   decoration: _inputDecoration(
@@ -497,12 +539,15 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                                 ),
                                 const SizedBox(height: 18),
 
-                                _buildFieldLabel('Custom Instructions / Note (Optional)'),
+                                _buildFieldLabel(
+                                  'Custom Instructions / Note (Optional)',
+                                ),
                                 TextFormField(
                                   controller: _customNoteController,
                                   maxLines: 2,
                                   decoration: _inputDecoration(
-                                    hint: 'Any specific project requirements or onboarding steps...',
+                                    hint:
+                                        'Any specific project requirements or onboarding steps...',
                                     icon: Icons.note_alt_rounded,
                                   ),
                                 ),
@@ -545,11 +590,22 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                               OutlinedButton.icon(
                                 onPressed: () => _previewPdf(company),
                                 style: OutlinedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                  side: const BorderSide(color: AppTheme.primary),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                    vertical: 14,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  side: const BorderSide(
+                                    color: AppTheme.primary,
+                                  ),
                                 ),
-                                icon: const Icon(Icons.picture_as_pdf_rounded, color: AppTheme.primary, size: 18),
+                                icon: const Icon(
+                                  Icons.picture_as_pdf_rounded,
+                                  color: AppTheme.primary,
+                                  size: 18,
+                                ),
                                 label: const Text(
                                   'Preview Offer PDF',
                                   style: TextStyle(
@@ -560,11 +616,18 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                                 ),
                               ),
                               ElevatedButton.icon(
-                                onPressed: _sending ? null : () => _sendInvite(company),
+                                onPressed: _sending
+                                    ? null
+                                    : () => _sendInvite(company),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppTheme.primary,
-                                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 24,
+                                    vertical: 14,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
                                 ),
                                 icon: _sending
                                     ? const SizedBox(
@@ -572,12 +635,21 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
                                         height: 18,
                                         child: CircularProgressIndicator(
                                           strokeWidth: 2,
-                                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                Colors.white,
+                                              ),
                                         ),
                                       )
-                                    : const Icon(Icons.send_rounded, color: Colors.white, size: 18),
+                                    : const Icon(
+                                        Icons.send_rounded,
+                                        color: Colors.white,
+                                        size: 18,
+                                      ),
                                 label: Text(
-                                  _sending ? 'Sending Invite...' : 'Send Invite & Offer Letter',
+                                  _sending
+                                      ? 'Sending Invite...'
+                                      : 'Send Invite & Offer Letter',
                                   style: const TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
@@ -614,7 +686,10 @@ class _SendInviteScreenState extends State<SendInviteScreen> {
     );
   }
 
-  InputDecoration _inputDecoration({required String hint, required IconData icon}) {
+  InputDecoration _inputDecoration({
+    required String hint,
+    required IconData icon,
+  }) {
     return InputDecoration(
       hintText: hint,
       prefixIcon: Icon(icon, size: 18, color: AppTheme.textMuted),

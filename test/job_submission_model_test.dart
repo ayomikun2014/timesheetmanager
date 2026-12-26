@@ -147,22 +147,25 @@ void main() {
       expect(legacy.projectId, 'diamond');
     });
 
-    test('an empty stored id falls back to the name rather than staying blank', () {
-      final sub = JobSubmissionModel.fromMap({
-        'weekId': '2026-W31',
-        'workerId': 'w1',
-        'username': 'funsho',
-        'dateString': '2026-07-29',
-        'account': 'Lumi',
-        'project': 'Diamond',
-        'projectId': '',
-        'jobsCompleted': 12,
-        'minutesPerJob': 15,
-        'totalMinutes': 180,
-      }, 'legacy2');
+    test(
+      'an empty stored id falls back to the name rather than staying blank',
+      () {
+        final sub = JobSubmissionModel.fromMap({
+          'weekId': '2026-W31',
+          'workerId': 'w1',
+          'username': 'funsho',
+          'dateString': '2026-07-29',
+          'account': 'Lumi',
+          'project': 'Diamond',
+          'projectId': '',
+          'jobsCompleted': 12,
+          'minutesPerJob': 15,
+          'totalMinutes': 180,
+        }, 'legacy2');
 
-      expect(sub.projectId, 'diamond');
-    });
+        expect(sub.projectId, 'diamond');
+      },
+    );
 
     test('copyWith re-points the id when the project name changes', () {
       final sub = _build(const [JobEntry(jobs: 4, minutesPerJob: 15)]);

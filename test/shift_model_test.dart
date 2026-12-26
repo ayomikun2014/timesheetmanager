@@ -236,7 +236,8 @@ void main() {
     // wall-clock time, then checks it — the point being that the answer must
     // come from Africa/Lagos specifically, not from whatever zone the
     // machine running the test happens to be in.
-    tz.TZDateTime lagosNow() => tz.TZDateTime.now(tz.getLocation('Africa/Lagos'));
+    tz.TZDateTime lagosNow() =>
+        tz.TZDateTime.now(tz.getLocation('Africa/Lagos'));
 
     test('a window centred on Lagos "now" is in progress in Lagos', () {
       final now = lagosNow();
@@ -296,7 +297,9 @@ void main() {
       final label = s.timeLabelIn('Africa/Lagos');
 
       expect(
-        RegExp(r'^\d{1,2}:\d{2} (AM|PM) – \d{1,2}:\d{2} (AM|PM)').hasMatch(label),
+        RegExp(
+          r'^\d{1,2}:\d{2} (AM|PM) – \d{1,2}:\d{2} (AM|PM)',
+        ).hasMatch(label),
         isTrue,
         reason: 'unexpected label shape: $label',
       );

@@ -76,10 +76,7 @@ class _MarkPaidDialogState extends State<MarkPaidDialog> {
   void _confirm() {
     Navigator.pop(
       context,
-      MarkPaidResult(
-        method: _method,
-        paymentDate: _paymentDate,
-      ),
+      MarkPaidResult(method: _method, paymentDate: _paymentDate),
     );
   }
 
@@ -331,7 +328,8 @@ class _Line extends StatelessWidget {
           style: TextStyle(
             fontSize: emphasise ? 15 : 12.5,
             fontWeight: emphasise ? FontWeight.w800 : FontWeight.w600,
-            color: color ?? (emphasise ? AppTheme.success : AppTheme.textPrimary),
+            color:
+                color ?? (emphasise ? AppTheme.success : AppTheme.textPrimary),
           ),
         ),
       ],

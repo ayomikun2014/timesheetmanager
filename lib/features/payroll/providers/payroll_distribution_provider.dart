@@ -250,9 +250,7 @@ class PayrollDistributionProvider extends ChangeNotifier {
   }
 
   void setDeductionFee(double value) {
-    _input = _input.copyWith(
-      deductionFee: PayrollCalculator.sanitize(value),
-    );
+    _input = _input.copyWith(deductionFee: PayrollCalculator.sanitize(value));
     notifyListeners();
     _saveInput();
   }
@@ -316,9 +314,14 @@ class PayrollDistributionProvider extends ChangeNotifier {
       _input.removedAccounts[workerId] ?? const [];
 
   /// Legacy alias.
-  List<String> basisAccountsFor(String workerId) => removedAccountsFor(workerId);
+  List<String> basisAccountsFor(String workerId) =>
+      removedAccountsFor(workerId);
 
-  void setAccountRemovedFromLostHours(String workerId, String account, bool removed) {
+  void setAccountRemovedFromLostHours(
+    String workerId,
+    String account,
+    bool removed,
+  ) {
     final current = [..._input.removedAccounts[workerId] ?? const <String>[]]
       ..remove(account);
     if (removed) current.add(account);
@@ -721,10 +724,7 @@ class PayrollDistributionProvider extends ChangeNotifier {
     required PaystubPayrollSnapshot current,
   }) async {
     try {
-      final earlier = await _db.getWorkerPaystubsInYear(
-        workerId,
-        payDate.year,
-      );
+      final earlier = await _db.getWorkerPaystubsInYear(workerId, payDate.year);
       return PaystubYtdSnapshot.accumulate(
         previous: earlier
             .where((p) => p.weekId != weekId)
@@ -850,7 +850,9 @@ class PayrollDistributionProvider extends ChangeNotifier {
         ),
         PayrollSortColumn.netHours => a.netHours.compareTo(b.netHours),
         PayrollSortColumn.salary => a.salary.compareTo(b.salary),
-        PayrollSortColumn.deductionFee => a.deductionFee.compareTo(b.deductionFee),
+        PayrollSortColumn.deductionFee => a.deductionFee.compareTo(
+          b.deductionFee,
+        ),
         PayrollSortColumn.netPayable => a.netPayable.compareTo(b.netPayable),
         // Groups unpaid together so outstanding payments surface first.
         PayrollSortColumn.paymentStatus =>

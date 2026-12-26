@@ -38,10 +38,8 @@ Sheet _readSheet(List<int> bytes) {
   return book[book.getDefaultSheet()!];
 }
 
-List<String?> _rowText(Sheet sheet, int rowIndex) => sheet
-    .row(rowIndex)
-    .map((c) => c?.value?.toString())
-    .toList();
+List<String?> _rowText(Sheet sheet, int rowIndex) =>
+    sheet.row(rowIndex).map((c) => c?.value?.toString()).toList();
 
 void main() {
   final result = _run();

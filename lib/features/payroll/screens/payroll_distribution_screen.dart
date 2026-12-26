@@ -59,6 +59,7 @@ class _PayrollDistributionScreenState extends State<PayrollDistributionScreen> {
   final _unclearedController = TextEditingController();
   final _feeController = TextEditingController();
   final _searchController = TextEditingController();
+
   /// The week the text fields currently mirror. Used to refill them when the
   /// admin switches week, since each week now carries its own saved figures.
   int? _syncedInputVersion;
@@ -341,9 +342,8 @@ class _PayrollDistributionScreenState extends State<PayrollDistributionScreen> {
       selectedWorkerId: _accountLostHoursWorkerId,
       onSelectWorker: (id) => setState(() => _accountLostHoursWorkerId = id),
       expanded: _expandAccountLostHours,
-      onToggle: () => setState(
-        () => _expandAccountLostHours = !_expandAccountLostHours,
-      ),
+      onToggle: () =>
+          setState(() => _expandAccountLostHours = !_expandAccountLostHours),
     );
 
     if (isDesktop) {
@@ -846,22 +846,32 @@ class _SectionOnePayrollInput extends StatelessWidget {
                     : (c.maxWidth - gap * (columns - 1)) / columns;
 
                 final rateVal = double.tryParse(rateController.text.trim());
-                final rateError = (rateController.text.isNotEmpty && (rateVal == null || rateVal <= 0))
+                final rateError =
+                    (rateController.text.isNotEmpty &&
+                        (rateVal == null || rateVal <= 0))
                     ? 'Rate must be > 0'
                     : null;
 
                 final poolVal = double.tryParse(poolController.text.trim());
-                final poolError = (poolController.text.isNotEmpty && (poolVal == null || poolVal < 0))
+                final poolError =
+                    (poolController.text.isNotEmpty &&
+                        (poolVal == null || poolVal < 0))
                     ? 'Pool cannot be negative'
                     : null;
 
-                final unclearedVal = double.tryParse(unclearedController.text.trim());
-                final unclearedError = (unclearedController.text.isNotEmpty && (unclearedVal == null || unclearedVal < 0))
+                final unclearedVal = double.tryParse(
+                  unclearedController.text.trim(),
+                );
+                final unclearedError =
+                    (unclearedController.text.isNotEmpty &&
+                        (unclearedVal == null || unclearedVal < 0))
                     ? 'Uncleared hours cannot be negative'
                     : null;
 
                 final feeVal = double.tryParse(feeController.text.trim());
-                final feeError = (feeController.text.isNotEmpty && (feeVal == null || feeVal < 0))
+                final feeError =
+                    (feeController.text.isNotEmpty &&
+                        (feeVal == null || feeVal < 0))
                     ? 'Fee cannot be negative'
                     : null;
 
@@ -895,7 +905,10 @@ class _SectionOnePayrollInput extends StatelessWidget {
                       width: width,
                       child: _DerivedField(
                         label: 'Total Salary Pool (NGN)',
-                        value: PayrollFormat.money(payroll.salaryPoolNgn, payroll.currency),
+                        value: PayrollFormat.money(
+                          payroll.salaryPoolNgn,
+                          payroll.currency,
+                        ),
                       ),
                     ),
                     SizedBox(
@@ -1163,8 +1176,8 @@ class LostHoursSectionGrid extends StatelessWidget {
         final columns = constraints.maxWidth > 1180
             ? 3
             : constraints.maxWidth > 700
-                ? 2
-                : 1;
+            ? 2
+            : 1;
         const gap = 14.0;
         final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
 
@@ -1582,8 +1595,6 @@ class _DeductionRowState extends State<_DeductionRow> {
   }
 }
 
-
-
 // ────────────────────────────────────────────── Section 3 — Summary ─────────
 class _SectionThreeSummary extends StatelessWidget {
   final PayrollSummary summary;
@@ -1839,7 +1850,9 @@ class _EmployeePayrollTable extends StatelessWidget {
     final filtered = payroll.applyFilters(result.rows);
     final visible = payroll.paginate(filtered);
     final pages = payroll.pageCount(filtered.length);
-    final unpaidRows = result.rows.where((r) => !r.paymentStatus.isPaid).toList();
+    final unpaidRows = result.rows
+        .where((r) => !r.paymentStatus.isPaid)
+        .toList();
     final isMobile = MediaQuery.sizeOf(context).width < 600;
     String cash(double v) => PayrollFormat.money(v, payroll.currency);
 
@@ -1895,6 +1908,7 @@ class _EmployeePayrollTable extends StatelessWidget {
         );
       }
     }
+
     final showFixedLost = false;
 
     // Each spec owns both its header and its cell, so a hidden column can
@@ -1973,7 +1987,9 @@ class _EmployeePayrollTable extends StatelessWidget {
           style: TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.w600,
-            color: row.deductionFee > 0 ? AppTheme.warningDark : AppTheme.textMuted,
+            color: row.deductionFee > 0
+                ? AppTheme.warningDark
+                : AppTheme.textMuted,
           ),
         ),
       ),
@@ -2154,7 +2170,9 @@ class _EmployeePayrollTable extends StatelessWidget {
                         IconButton(
                           tooltip: 'Mark All Paid (${unpaidRows.length})',
                           style: IconButton.styleFrom(
-                            backgroundColor: AppTheme.success.withValues(alpha: 0.12),
+                            backgroundColor: AppTheme.success.withValues(
+                              alpha: 0.12,
+                            ),
                             foregroundColor: AppTheme.success,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
@@ -3073,19 +3091,12 @@ class _LegacyFiguresBanner extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(
-                Icons.history_rounded,
-                size: 18,
-                color: AppTheme.info,
-              ),
+              const Icon(Icons.history_rounded, size: 18, color: AppTheme.info),
               const SizedBox(width: 8),
               const Expanded(
                 child: Text(
                   'Figures from before projects were separated',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
                 ),
               ),
             ],

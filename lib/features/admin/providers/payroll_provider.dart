@@ -40,9 +40,7 @@ class PayrollProvider extends ChangeNotifier {
   /// moved the others — including moving payroll onto a different week's
   /// figures.
   List<JobSubmissionModel> submissionsForWeek(String weekId) {
-    final filtered = _allSubmissions
-        .where((s) => s.weekId == weekId)
-        .toList();
+    final filtered = _allSubmissions.where((s) => s.weekId == weekId).toList();
 
     // Sort descending by date, then creation time.
     return filtered..sort((a, b) {
@@ -133,8 +131,7 @@ class PayrollProvider extends ChangeNotifier {
       byId[period.id] = period;
     }
 
-    return byId.values.toList()
-      ..sort((a, b) => b.start.compareTo(a.start));
+    return byId.values.toList()..sort((a, b) => b.start.compareTo(a.start));
   }
 
   List<Map<String, dynamic>> _rowsFrom(List<JobSubmissionModel> subs) {
@@ -195,7 +192,9 @@ class PayrollProvider extends ChangeNotifier {
   List<String> get availableWeekIds {
     final now = DateTime.now();
     final currentWeekId = WeekHelper.getWeekId(now);
-    final lastWeekId = WeekHelper.getWeekId(now.subtract(const Duration(days: 7)));
+    final lastWeekId = WeekHelper.getWeekId(
+      now.subtract(const Duration(days: 7)),
+    );
 
     final ids = <String>{currentWeekId, lastWeekId};
     for (final s in _allSubmissions) {
@@ -255,10 +254,9 @@ class PayrollProvider extends ChangeNotifier {
       _rowsFrom(submissionsForWeek(weekId));
 
   int jobsTotalForWeek(String weekId) {
-    return payrollRowsForWeek(weekId).fold(
-      0,
-      (sum, row) => sum + (row['totalJobs'] as int),
-    );
+    return payrollRowsForWeek(
+      weekId,
+    ).fold(0, (sum, row) => sum + (row['totalJobs'] as int));
   }
 
   @override

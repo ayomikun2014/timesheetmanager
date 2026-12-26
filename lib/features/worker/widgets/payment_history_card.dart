@@ -51,8 +51,7 @@ class _PaymentHistoryCardState extends State<PaymentHistoryCard> {
         stream: _stream,
         builder: (context, snapshot) {
           final paystubs = snapshot.data ?? const <PaystubModel>[];
-          final isLoading =
-              snapshot.connectionState == ConnectionState.waiting;
+          final isLoading = snapshot.connectionState == ConnectionState.waiting;
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -455,8 +454,7 @@ class _PaymentHistoryRowState extends State<PaymentHistoryRow> {
             ),
           ),
 
-          if (_expanded)
-            _Breakdown(snapshot: snapshot, currency: currency),
+          if (_expanded) _Breakdown(snapshot: snapshot, currency: currency),
         ],
       ),
     );
@@ -648,9 +646,7 @@ class _BreakdownLine extends StatelessWidget {
             style: TextStyle(
               fontSize: emphasise ? 13 : 12.5,
               fontWeight: emphasise ? FontWeight.w700 : FontWeight.w500,
-              color: emphasise
-                  ? AppTheme.textPrimary
-                  : AppTheme.textSecondary,
+              color: emphasise ? AppTheme.textPrimary : AppTheme.textSecondary,
             ),
           ),
         ),
@@ -660,7 +656,8 @@ class _BreakdownLine extends StatelessWidget {
           style: TextStyle(
             fontSize: emphasise ? 14.5 : 12.5,
             fontWeight: emphasise ? FontWeight.w800 : FontWeight.w700,
-            color: valueColor ??
+            color:
+                valueColor ??
                 (emphasise ? AppTheme.success : AppTheme.textPrimary),
             letterSpacing: emphasise ? -0.3 : 0,
           ),

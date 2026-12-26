@@ -62,10 +62,7 @@ void main() {
         createdAt: DateTime(2026, 7, 1),
       );
 
-      final restored = ProjectModel.fromMap(
-        project.toMap(),
-        project.projectId,
-      );
+      final restored = ProjectModel.fromMap(project.toMap(), project.projectId);
 
       expect(restored, project);
       expect(restored.payCycle, PayCycle.biweekly);

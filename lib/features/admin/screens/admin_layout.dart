@@ -87,11 +87,7 @@ class _AdminLayoutState extends State<AdminLayout> {
     ),
     _NavItem(Icons.event_available_rounded, 'Schedule', 'Who works when'),
     _NavItem(Icons.analytics_rounded, 'Reports', 'Export & analyse'),
-    _NavItem(
-      Icons.campaign_rounded,
-      'Broadcasts',
-      'Announce to all users',
-    ),
+    _NavItem(Icons.campaign_rounded, 'Broadcasts', 'Announce to all users'),
     _NavItem(
       Icons.mark_email_read_rounded,
       'Send Invite',
@@ -134,7 +130,9 @@ class _AdminLayoutState extends State<AdminLayout> {
     final projects = context.watch<ProjectProvider>();
     final project =
         projects.byId(_payrollProjectId) ??
-        (projects.activeProjects.isEmpty ? null : projects.activeProjects.first);
+        (projects.activeProjects.isEmpty
+            ? null
+            : projects.activeProjects.first);
     if (project == null) return _items[index].subtitle;
     return '${project.name} · ${project.payCycle.label}';
   }

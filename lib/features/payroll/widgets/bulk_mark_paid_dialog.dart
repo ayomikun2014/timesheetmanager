@@ -219,11 +219,10 @@ class _BulkMarkPaidDialogState extends State<BulkMarkPaidDialog> {
                         child: ListView.separated(
                           shrinkWrap: true,
                           itemCount: widget.unpaidRows.length,
-                          separatorBuilder:
-                              (_, _) => const Divider(
-                                height: 1,
-                                color: AppTheme.cardBorder,
-                              ),
+                          separatorBuilder: (_, _) => const Divider(
+                            height: 1,
+                            color: AppTheme.cardBorder,
+                          ),
                           itemBuilder: (ctx, idx) {
                             final row = widget.unpaidRows[idx];
                             final selected = _selectedWorkerIds.contains(
@@ -295,8 +294,7 @@ class _BulkMarkPaidDialogState extends State<BulkMarkPaidDialog> {
                             const SizedBox(height: 6),
                             _SummaryLine(
                               label: 'Total Deductions',
-                              value:
-                                  '- ${cash(totalDeductions)}',
+                              value: '- ${cash(totalDeductions)}',
                               color: AppTheme.warningDark,
                             ),
                             const Divider(height: 16, color: AppTheme.divider),
@@ -330,15 +328,14 @@ class _BulkMarkPaidDialogState extends State<BulkMarkPaidDialog> {
                                 DropdownButtonFormField<PaymentMethod>(
                                   initialValue: _method,
                                   isExpanded: true,
-                                  items:
-                                      PaymentMethod.values
-                                          .map(
-                                            (m) => DropdownMenuItem(
-                                              value: m,
-                                              child: Text(m.label),
-                                            ),
-                                          )
-                                          .toList(),
+                                  items: PaymentMethod.values
+                                      .map(
+                                        (m) => DropdownMenuItem(
+                                          value: m,
+                                          child: Text(m.label),
+                                        ),
+                                      )
+                                      .toList(),
                                   onChanged: (v) {
                                     if (v != null) setState(() => _method = v);
                                   },
@@ -402,17 +399,17 @@ class _BulkMarkPaidDialogState extends State<BulkMarkPaidDialog> {
                                     DropdownButtonFormField<PaymentMethod>(
                                       initialValue: _method,
                                       isExpanded: true,
-                                      items:
-                                          PaymentMethod.values
-                                              .map(
-                                                (m) => DropdownMenuItem(
-                                                  value: m,
-                                                  child: Text(m.label),
-                                                ),
-                                              )
-                                              .toList(),
+                                      items: PaymentMethod.values
+                                          .map(
+                                            (m) => DropdownMenuItem(
+                                              value: m,
+                                              child: Text(m.label),
+                                            ),
+                                          )
+                                          .toList(),
                                       onChanged: (v) {
-                                        if (v != null) setState(() => _method = v);
+                                        if (v != null)
+                                          setState(() => _method = v);
                                       },
                                     ),
                                   ],
@@ -524,8 +521,7 @@ class _SummaryLine extends StatelessWidget {
             fontSize: emphasise ? 15 : 12.5,
             fontWeight: emphasise ? FontWeight.w800 : FontWeight.w600,
             color:
-                color ??
-                (emphasise ? AppTheme.success : AppTheme.textPrimary),
+                color ?? (emphasise ? AppTheme.success : AppTheme.textPrimary),
           ),
         ),
       ],

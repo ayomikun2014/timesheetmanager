@@ -30,7 +30,10 @@ PaystubModel _paystub({int periodWeeks = 1, String projectId = ''}) {
       netPay: 1000,
       calculationMode: PayrollCalculationMode.fixedSalaryPool,
     ),
-    paymentSnapshot: const PaymentRecordModel(workerId: 'w1', weekId: '2026-W31'),
+    paymentSnapshot: const PaymentRecordModel(
+      workerId: 'w1',
+      weekId: '2026-W31',
+    ),
   );
 }
 

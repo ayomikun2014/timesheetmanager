@@ -123,7 +123,9 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
         return StatefulBuilder(
           builder: (context, setModalState) {
             return Dialog(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 540),
                 child: Padding(
@@ -135,7 +137,11 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                       children: [
                         const Row(
                           children: [
-                            Icon(Icons.edit_note_rounded, color: AppTheme.primary, size: 24),
+                            Icon(
+                              Icons.edit_note_rounded,
+                              color: AppTheme.primary,
+                              size: 24,
+                            ),
                             SizedBox(width: 10),
                             Expanded(
                               child: Text(
@@ -153,7 +159,11 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                         CustomTextField(
                           controller: titleController,
                           label: 'Broadcast Title',
-                          prefixIcon: const Icon(Icons.title_rounded, size: 20, color: AppTheme.textMuted),
+                          prefixIcon: const Icon(
+                            Icons.title_rounded,
+                            size: 20,
+                            color: AppTheme.textMuted,
+                          ),
                         ),
                         const SizedBox(height: 12),
                         CustomTextField(
@@ -161,13 +171,23 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                           label: 'Message Content',
                           minLines: 12,
                           maxLines: 24,
-                          prefixIcon: const Icon(Icons.notes_rounded, size: 20, color: AppTheme.textMuted),
+                          prefixIcon: const Icon(
+                            Icons.notes_rounded,
+                            size: 20,
+                            color: AppTheme.textMuted,
+                          ),
                         ),
                         const SizedBox(height: 8),
                         const _FormattingHint(),
                         const SizedBox(height: 14),
 
-                        const Text('Display Frequency', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                        const Text(
+                          'Display Frequency',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         const SizedBox(height: 6),
                         Row(
                           children: [
@@ -176,8 +196,12 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                                 title: 'One-Time View',
                                 subtitle: 'Appears once until read',
                                 icon: Icons.filter_1_rounded,
-                                isSelected: displayType == BroadcastDisplayType.oneTime,
-                                onTap: () => setModalState(() => displayType = BroadcastDisplayType.oneTime),
+                                isSelected:
+                                    displayType == BroadcastDisplayType.oneTime,
+                                onTap: () => setModalState(
+                                  () => displayType =
+                                      BroadcastDisplayType.oneTime,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -186,15 +210,26 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                                 title: 'Once Per Day',
                                 subtitle: 'Appears daily on first login',
                                 icon: Icons.today_rounded,
-                                isSelected: displayType == BroadcastDisplayType.oncePerDay,
-                                onTap: () => setModalState(() => displayType = BroadcastDisplayType.oncePerDay),
+                                isSelected:
+                                    displayType ==
+                                    BroadcastDisplayType.oncePerDay,
+                                onTap: () => setModalState(
+                                  () => displayType =
+                                      BroadcastDisplayType.oncePerDay,
+                                ),
                               ),
                             ),
                           ],
                         ),
                         const SizedBox(height: 14),
 
-                        const Text('Urgency / Priority', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                        const Text(
+                          'Urgency / Priority',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         const SizedBox(height: 6),
                         Row(
                           children: [
@@ -202,21 +237,29 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                               label: 'Normal',
                               color: AppTheme.primary,
                               isSelected: priority == BroadcastPriority.normal,
-                              onTap: () => setModalState(() => priority = BroadcastPriority.normal),
+                              onTap: () => setModalState(
+                                () => priority = BroadcastPriority.normal,
+                              ),
                             ),
                             const SizedBox(width: 8),
                             _PriorityChip(
                               label: 'Important',
                               color: AppTheme.warning,
-                              isSelected: priority == BroadcastPriority.important,
-                              onTap: () => setModalState(() => priority = BroadcastPriority.important),
+                              isSelected:
+                                  priority == BroadcastPriority.important,
+                              onTap: () => setModalState(
+                                () => priority = BroadcastPriority.important,
+                              ),
                             ),
                             const SizedBox(width: 8),
                             _PriorityChip(
                               label: 'Critical',
                               color: AppTheme.danger,
-                              isSelected: priority == BroadcastPriority.critical,
-                              onTap: () => setModalState(() => priority = BroadcastPriority.critical),
+                              isSelected:
+                                  priority == BroadcastPriority.critical,
+                              onTap: () => setModalState(
+                                () => priority = BroadcastPriority.critical,
+                              ),
                             ),
                           ],
                         ),
@@ -225,11 +268,18 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text('Active Status', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                            const Text(
+                              'Active Status',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                             Switch.adaptive(
                               value: isActive,
                               activeTrackColor: AppTheme.primary,
-                              onChanged: (val) => setModalState(() => isActive = val),
+                              onChanged: (val) =>
+                                  setModalState(() => isActive = val),
                             ),
                           ],
                         ),
@@ -237,11 +287,15 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                           contentPadding: EdgeInsets.zero,
                           title: const Text(
                             'Require users to re-acknowledge (resets view history)',
-                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                           value: resetHistory,
                           activeColor: AppTheme.primary,
-                          onChanged: (val) => setModalState(() => resetHistory = val ?? false),
+                          onChanged: (val) =>
+                              setModalState(() => resetHistory = val ?? false),
                         ),
                         const SizedBox(height: 20),
 
@@ -306,7 +360,8 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
     final confirmed = await showWebConfirm(
       context,
       title: 'Confirm Deletion',
-      message: 'Are you sure you want to delete the broadcast "${broadcast.title}"?',
+      message:
+          'Are you sure you want to delete the broadcast "${broadcast.title}"?',
       confirmLabel: 'Delete',
       cancelLabel: 'Cancel',
       destructive: true,
@@ -445,18 +500,29 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                             children: [
                               _FrequencyOptionTile(
                                 title: 'One-Time View',
-                                subtitle: 'Appears once until scrolled & cancelled',
+                                subtitle:
+                                    'Appears once until scrolled & cancelled',
                                 icon: Icons.filter_1_rounded,
-                                isSelected: _selectedDisplayType == BroadcastDisplayType.oneTime,
-                                onTap: () => setState(() => _selectedDisplayType = BroadcastDisplayType.oneTime),
+                                isSelected:
+                                    _selectedDisplayType ==
+                                    BroadcastDisplayType.oneTime,
+                                onTap: () => setState(
+                                  () => _selectedDisplayType =
+                                      BroadcastDisplayType.oneTime,
+                                ),
                               ),
                               const SizedBox(height: 10),
                               _FrequencyOptionTile(
                                 title: 'Once Per Day',
                                 subtitle: 'Appears on first login of each day',
                                 icon: Icons.today_rounded,
-                                isSelected: _selectedDisplayType == BroadcastDisplayType.oncePerDay,
-                                onTap: () => setState(() => _selectedDisplayType = BroadcastDisplayType.oncePerDay),
+                                isSelected:
+                                    _selectedDisplayType ==
+                                    BroadcastDisplayType.oncePerDay,
+                                onTap: () => setState(
+                                  () => _selectedDisplayType =
+                                      BroadcastDisplayType.oncePerDay,
+                                ),
                               ),
                             ],
                           )
@@ -465,20 +531,32 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                               Expanded(
                                 child: _FrequencyOptionTile(
                                   title: 'One-Time View',
-                                  subtitle: 'Appears once until scrolled & cancelled',
+                                  subtitle:
+                                      'Appears once until scrolled & cancelled',
                                   icon: Icons.filter_1_rounded,
-                                  isSelected: _selectedDisplayType == BroadcastDisplayType.oneTime,
-                                  onTap: () => setState(() => _selectedDisplayType = BroadcastDisplayType.oneTime),
+                                  isSelected:
+                                      _selectedDisplayType ==
+                                      BroadcastDisplayType.oneTime,
+                                  onTap: () => setState(
+                                    () => _selectedDisplayType =
+                                        BroadcastDisplayType.oneTime,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: _FrequencyOptionTile(
                                   title: 'Once Per Day',
-                                  subtitle: 'Appears on first login of each day',
+                                  subtitle:
+                                      'Appears on first login of each day',
                                   icon: Icons.today_rounded,
-                                  isSelected: _selectedDisplayType == BroadcastDisplayType.oncePerDay,
-                                  onTap: () => setState(() => _selectedDisplayType = BroadcastDisplayType.oncePerDay),
+                                  isSelected:
+                                      _selectedDisplayType ==
+                                      BroadcastDisplayType.oncePerDay,
+                                  onTap: () => setState(
+                                    () => _selectedDisplayType =
+                                        BroadcastDisplayType.oncePerDay,
+                                  ),
                                 ),
                               ),
                             ],
@@ -505,19 +583,27 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                       label: 'Normal',
                       color: AppTheme.primary,
                       isSelected: _selectedPriority == BroadcastPriority.normal,
-                      onTap: () => setState(() => _selectedPriority = BroadcastPriority.normal),
+                      onTap: () => setState(
+                        () => _selectedPriority = BroadcastPriority.normal,
+                      ),
                     ),
                     _PriorityChip(
                       label: 'Important',
                       color: AppTheme.warning,
-                      isSelected: _selectedPriority == BroadcastPriority.important,
-                      onTap: () => setState(() => _selectedPriority = BroadcastPriority.important),
+                      isSelected:
+                          _selectedPriority == BroadcastPriority.important,
+                      onTap: () => setState(
+                        () => _selectedPriority = BroadcastPriority.important,
+                      ),
                     ),
                     _PriorityChip(
                       label: 'Critical',
                       color: AppTheme.danger,
-                      isSelected: _selectedPriority == BroadcastPriority.critical,
-                      onTap: () => setState(() => _selectedPriority = BroadcastPriority.critical),
+                      isSelected:
+                          _selectedPriority == BroadcastPriority.critical,
+                      onTap: () => setState(
+                        () => _selectedPriority = BroadcastPriority.critical,
+                      ),
                     ),
                   ],
                 ),
@@ -525,7 +611,10 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
 
                 // Active Switch
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: AppTheme.surface,
                     borderRadius: BorderRadius.circular(10),
@@ -630,7 +719,8 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                         _FilterChip(
                           label: 'Inactive',
                           isSelected: _filterStatus == 'inactive',
-                          onTap: () => setState(() => _filterStatus = 'inactive'),
+                          onTap: () =>
+                              setState(() => _filterStatus = 'inactive'),
                         ),
                       ],
                     ),
@@ -643,7 +733,11 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                   controller: _searchController,
                   label: 'Search Broadcasts',
                   hint: 'Search broadcasts by title or content...',
-                  prefixIcon: const Icon(Icons.search_rounded, size: 20, color: AppTheme.textMuted),
+                  prefixIcon: const Icon(
+                    Icons.search_rounded,
+                    size: 20,
+                    color: AppTheme.textMuted,
+                  ),
                   onChanged: (_) => setState(() {}),
                 ),
                 const SizedBox(height: 16),
@@ -675,7 +769,9 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                     if (_filterStatus == 'active') {
                       broadcasts = broadcasts.where((b) => b.isActive).toList();
                     } else if (_filterStatus == 'inactive') {
-                      broadcasts = broadcasts.where((b) => !b.isActive).toList();
+                      broadcasts = broadcasts
+                          .where((b) => !b.isActive)
+                          .toList();
                     }
 
                     if (broadcasts.isEmpty) {
@@ -713,7 +809,8 @@ class _BroadcastsScreenState extends State<BroadcastsScreen> {
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: broadcasts.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: 12),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 12),
                       itemBuilder: (context, index) {
                         final broadcast = broadcasts[index];
                         return _BroadcastItemCard(
@@ -862,7 +959,9 @@ class _FrequencyOptionTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: isSelected ? AppTheme.primary : AppTheme.textPrimary,
+                      color: isSelected
+                          ? AppTheme.primary
+                          : AppTheme.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -959,7 +1058,10 @@ class _BroadcastItemCard extends StatelessWidget {
                 onTap: onToggleStatus,
                 borderRadius: BorderRadius.circular(20),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: broadcast.isActive
                         ? AppTheme.success.withValues(alpha: 0.15)
@@ -1051,10 +1153,7 @@ class _BroadcastItemCard extends StatelessWidget {
               ),
               Text(
                 formattedDate,
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: AppTheme.textMuted,
-                ),
+                style: const TextStyle(fontSize: 11, color: AppTheme.textMuted),
               ),
 
               // Acknowledgment count metric
@@ -1065,7 +1164,11 @@ class _BroadcastItemCard extends StatelessWidget {
                   return Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.remove_red_eye_outlined, size: 14, color: AppTheme.textMuted),
+                      const Icon(
+                        Icons.remove_red_eye_outlined,
+                        size: 14,
+                        color: AppTheme.textMuted,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         '$count Views',

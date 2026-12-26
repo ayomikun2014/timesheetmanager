@@ -47,9 +47,8 @@ class _WorkerScheduleCardState extends State<WorkerScheduleCard> {
     return StreamBuilder<CompanyProfileModel>(
       stream: _companyStream,
       builder: (context, companySnapshot) {
-        final zone =
-            (companySnapshot.data ?? const CompanyProfileModel())
-                .scheduleTimeZone;
+        final zone = (companySnapshot.data ?? const CompanyProfileModel())
+            .scheduleTimeZone;
         return _buildShifts(zone);
       },
     );

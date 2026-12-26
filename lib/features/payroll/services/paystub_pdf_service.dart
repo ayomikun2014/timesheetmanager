@@ -208,8 +208,10 @@ class PaystubPdfService {
 
     // ── Small building blocks ─────────────────────────────────────────────
 
-    pw.Widget label(String text, {double size = 8, PdfColor? color}) =>
-        pw.Text(text, style: pw.TextStyle(fontSize: size, color: color ?? _muted));
+    pw.Widget label(String text, {double size = 8, PdfColor? color}) => pw.Text(
+      text,
+      style: pw.TextStyle(fontSize: size, color: color ?? _muted),
+    );
 
     pw.Widget cell(
       String text, {
@@ -729,7 +731,10 @@ class PaystubPdfService {
                   child: pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      cell('Questions? Contact ${company.displayName}', size: 7.5),
+                      cell(
+                        'Questions? Contact ${company.displayName}',
+                        size: 7.5,
+                      ),
                       label(
                         [
                           ...company.addressLines,
@@ -741,7 +746,10 @@ class PaystubPdfService {
                     ],
                   ),
                 ),
-                label('Issued ${_shortDate.format(paystub.generatedAt)}', size: 7),
+                label(
+                  'Issued ${_shortDate.format(paystub.generatedAt)}',
+                  size: 7,
+                ),
               ],
             ),
           ],

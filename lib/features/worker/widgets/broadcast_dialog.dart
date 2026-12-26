@@ -10,10 +10,7 @@ import '../../admin/models/broadcast_model.dart';
 class BroadcastDialog extends StatefulWidget {
   final BroadcastModel broadcast;
 
-  const BroadcastDialog({
-    super.key,
-    required this.broadcast,
-  });
+  const BroadcastDialog({super.key, required this.broadcast});
 
   static Future<bool?> show(
     BuildContext context, {
@@ -108,7 +105,9 @@ class _BroadcastDialogState extends State<BroadcastDialog> {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: priorityColor.withValues(alpha: 0.08),
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(20),
+                ),
                 border: const Border(
                   bottom: BorderSide(color: AppTheme.cardBorder),
                 ),
@@ -145,8 +144,8 @@ class _BroadcastDialogState extends State<BroadcastDialog> {
                             widget.broadcast.isCritical
                                 ? 'CRITICAL ANNOUNCEMENT'
                                 : (widget.broadcast.isImportant
-                                    ? 'IMPORTANT ANNOUNCEMENT'
-                                    : 'ANNOUNCEMENT'),
+                                      ? 'IMPORTANT ANNOUNCEMENT'
+                                      : 'ANNOUNCEMENT'),
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
@@ -202,9 +201,7 @@ class _BroadcastDialogState extends State<BroadcastDialog> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: const BoxDecoration(
-                border: Border(
-                  top: BorderSide(color: AppTheme.cardBorder),
-                ),
+                border: Border(top: BorderSide(color: AppTheme.cardBorder)),
               ),
               child: Column(
                 children: [

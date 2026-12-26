@@ -166,167 +166,184 @@ void main() {
     });
   });
 
-  group('PayrollCalculator — fixed employees are excluded from the remainder', () {
-    // A fixed deduction says "this shortfall was this person's". Letting them
-    // also take a proportional cut of what is left charged them twice for the
-    // same hours and under-charged everyone else.
+  group(
+    'PayrollCalculator — fixed employees are excluded from the remainder',
+    () {
+      // A fixed deduction says "this shortfall was this person's". Letting them
+      // also take a proportional cut of what is left charged them twice for the
+      // same hours and under-charged everyone else.
 
-    test('a named employee takes none of the remainder', () {
-      final result = PayrollCalculator.calculate(
-        employees: _employees({'a': 40.0, 'b': 40.0, 'c': 20.0}),
-        input: const PayrollInput(
-          exchangeRate: 1000,
-          salaryPoolUsd: 100,
-          totalUnclearedHours: 30,
-          mode: DistributionMode.mixed,
-          fixedDeductions: [
-            FixedDeduction(workerId: 'a', workerName: 'a', hours: 10),
-          ],
-        ),
-      );
-
-      final byId = {for (final r in result.rows) r.workerId: r};
-
-      expect(byId['a']!.allocatedLostHours, 0.0);
-      expect(byId['a']!.totalLostHours, closeTo(10, 1e-9));
-
-      // 20h remaining across b (40h) and c (20h) only — two thirds / one third.
-      expect(byId['b']!.allocatedLostHours, closeTo(13.3333333333, 1e-6));
-      expect(byId['c']!.allocatedLostHours, closeTo(6.6666666667, 1e-6));
-    });
-
-    test('the remainder is still fully accounted for', () {
-      final result = PayrollCalculator.calculate(
-        employees: _employees({'a': 49.82, 'b': 120.3, 'c': 105.36, 'd': 75.0}),
-        input: const PayrollInput(
-          exchangeRate: 1375,
-          salaryPoolUsd: 1548.87,
-          totalUnclearedHours: 58.78,
-          mode: DistributionMode.mixed,
-          fixedDeductions: [
-            FixedDeduction(workerId: 'c', workerName: 'c', hours: 12),
-            FixedDeduction(workerId: 'a', workerName: 'a', hours: 4.5),
-          ],
-        ),
-      );
-
-      expect(
-        result.rows.fold<double>(0, (s, r) => s + r.totalLostHours),
-        closeTo(58.78, 1e-9),
-        reason: 'no uncleared hour may be created or lost',
-      );
-      for (final id in ['a', 'c']) {
-        expect(
-          result.rows.firstWhere((r) => r.workerId == id).allocatedLostHours,
-          0.0,
+      test('a named employee takes none of the remainder', () {
+        final result = PayrollCalculator.calculate(
+          employees: _employees({'a': 40.0, 'b': 40.0, 'c': 20.0}),
+          input: const PayrollInput(
+            exchangeRate: 1000,
+            salaryPoolUsd: 100,
+            totalUnclearedHours: 30,
+            mode: DistributionMode.mixed,
+            fixedDeductions: [
+              FixedDeduction(workerId: 'a', workerName: 'a', hours: 10),
+            ],
+          ),
         );
-      }
-    });
 
-    test('two named employees do not subsidise each other', () {
-      // Both are named, so the whole remainder lands on the one worker who
-      // is not — previously it was smeared back across all three.
-      final result = PayrollCalculator.calculate(
-        employees: _employees({'a': 30.0, 'b': 30.0, 'c': 40.0}),
-        input: const PayrollInput(
-          exchangeRate: 1000,
-          salaryPoolUsd: 100,
-          totalUnclearedHours: 25,
-          mode: DistributionMode.mixed,
-          fixedDeductions: [
-            FixedDeduction(workerId: 'a', workerName: 'a', hours: 5),
-            FixedDeduction(workerId: 'b', workerName: 'b', hours: 5),
-          ],
-        ),
-      );
+        final byId = {for (final r in result.rows) r.workerId: r};
 
-      final byId = {for (final r in result.rows) r.workerId: r};
-      expect(byId['a']!.totalLostHours, closeTo(5, 1e-9));
-      expect(byId['b']!.totalLostHours, closeTo(5, 1e-9));
-      expect(byId['c']!.totalLostHours, closeTo(15, 1e-9));
-    });
+        expect(byId['a']!.allocatedLostHours, 0.0);
+        expect(byId['a']!.totalLostHours, closeTo(10, 1e-9));
 
-    test('being named no longer costs an employee part of their pay', () {
-      // The money consequence: under the old behaviour the named employee
-      // lost hours twice over, so their salary came out lower than the
-      // shortfall attributed to them actually justified.
-      PayrollCalculationResult run(List<FixedDeduction> fixed) =>
-          PayrollCalculator.calculate(
-            employees: _employees({'a': 50.0, 'b': 50.0}),
-            input: PayrollInput(
-              exchangeRate: 1000,
-              salaryPoolUsd: 100,
-              totalUnclearedHours: 20,
-              mode: DistributionMode.mixed,
-              fixedDeductions: fixed,
-            ),
+        // 20h remaining across b (40h) and c (20h) only — two thirds / one third.
+        expect(byId['b']!.allocatedLostHours, closeTo(13.3333333333, 1e-6));
+        expect(byId['c']!.allocatedLostHours, closeTo(6.6666666667, 1e-6));
+      });
+
+      test('the remainder is still fully accounted for', () {
+        final result = PayrollCalculator.calculate(
+          employees: _employees({
+            'a': 49.82,
+            'b': 120.3,
+            'c': 105.36,
+            'd': 75.0,
+          }),
+          input: const PayrollInput(
+            exchangeRate: 1375,
+            salaryPoolUsd: 1548.87,
+            totalUnclearedHours: 58.78,
+            mode: DistributionMode.mixed,
+            fixedDeductions: [
+              FixedDeduction(workerId: 'c', workerName: 'c', hours: 12),
+              FixedDeduction(workerId: 'a', workerName: 'a', hours: 4.5),
+            ],
+          ),
+        );
+
+        expect(
+          result.rows.fold<double>(0, (s, r) => s + r.totalLostHours),
+          closeTo(58.78, 1e-9),
+          reason: 'no uncleared hour may be created or lost',
+        );
+        for (final id in ['a', 'c']) {
+          expect(
+            result.rows.firstWhere((r) => r.workerId == id).allocatedLostHours,
+            0.0,
           );
+        }
+      });
 
-      final named = run(const [
-        FixedDeduction(workerId: 'a', workerName: 'a', hours: 10),
-      ]);
-      final byId = {for (final r in named.rows) r.workerId: r};
+      test('two named employees do not subsidise each other', () {
+        // Both are named, so the whole remainder lands on the one worker who
+        // is not — previously it was smeared back across all three.
+        final result = PayrollCalculator.calculate(
+          employees: _employees({'a': 30.0, 'b': 30.0, 'c': 40.0}),
+          input: const PayrollInput(
+            exchangeRate: 1000,
+            salaryPoolUsd: 100,
+            totalUnclearedHours: 25,
+            mode: DistributionMode.mixed,
+            fixedDeductions: [
+              FixedDeduction(workerId: 'a', workerName: 'a', hours: 5),
+              FixedDeduction(workerId: 'b', workerName: 'b', hours: 5),
+            ],
+          ),
+        );
 
-      // 10h named to a, 10h remaining onto b alone: both end on 40 net hours,
-      // so an even split of the pool.
-      expect(byId['a']!.netHours, closeTo(40, 1e-9));
-      expect(byId['b']!.netHours, closeTo(40, 1e-9));
-      expect(byId['a']!.salary, closeTo(byId['b']!.salary, 0.01));
-    });
+        final byId = {for (final r in result.rows) r.workerId: r};
+        expect(byId['a']!.totalLostHours, closeTo(5, 1e-9));
+        expect(byId['b']!.totalLostHours, closeTo(5, 1e-9));
+        expect(byId['c']!.totalLostHours, closeTo(15, 1e-9));
+      });
 
-    test('everyone named leaves the remainder unassignable, and says so', () {
-      final result = PayrollCalculator.calculate(
-        employees: _employees({'a': 40.0, 'b': 40.0}),
-        input: const PayrollInput(
-          exchangeRate: 1000,
-          salaryPoolUsd: 100,
-          totalUnclearedHours: 30,
-          mode: DistributionMode.mixed,
-          fixedDeductions: [
-            FixedDeduction(workerId: 'a', workerName: 'a', hours: 5),
-            FixedDeduction(workerId: 'b', workerName: 'b', hours: 5),
-          ],
-        ),
-      );
+      test('being named no longer costs an employee part of their pay', () {
+        // The money consequence: under the old behaviour the named employee
+        // lost hours twice over, so their salary came out lower than the
+        // shortfall attributed to them actually justified.
+        PayrollCalculationResult run(List<FixedDeduction> fixed) =>
+            PayrollCalculator.calculate(
+              employees: _employees({'a': 50.0, 'b': 50.0}),
+              input: PayrollInput(
+                exchangeRate: 1000,
+                salaryPoolUsd: 100,
+                totalUnclearedHours: 20,
+                mode: DistributionMode.mixed,
+                fixedDeductions: fixed,
+              ),
+            );
 
-      expect(
-        result.errors.any((e) => e.message.contains('No employee is left to absorb')),
-        isTrue,
-        reason: 'silently dropping 20h of uncleared time would change the pay',
-      );
-    });
+        final named = run(const [
+          FixedDeduction(workerId: 'a', workerName: 'a', hours: 10),
+        ]);
+        final byId = {for (final r in named.rows) r.workerId: r};
 
-    test('account-based lost hours exclusion reduces worker basis hours', () {
-      final funsho = PayrollEmployeeInput(
-        workerId: 'funsho',
-        workerName: 'Funsho',
-        actualHours: 6.0,
-        accountHours: const {'Account 1': 3.0, 'Account 2': 2.0, 'Account 3': 1.0},
-      );
-      final timmy = const PayrollEmployeeInput(
-        workerId: 'timmy',
-        workerName: 'Timmy',
-        actualHours: 4.0,
-      );
+        // 10h named to a, 10h remaining onto b alone: both end on 40 net hours,
+        // so an even split of the pool.
+        expect(byId['a']!.netHours, closeTo(40, 1e-9));
+        expect(byId['b']!.netHours, closeTo(40, 1e-9));
+        expect(byId['a']!.salary, closeTo(byId['b']!.salary, 0.01));
+      });
 
-      final result = PayrollCalculator.calculate(
-        employees: [funsho, timmy],
-        input: const PayrollInput(
-          exchangeRate: 1000,
-          salaryPoolUsd: 100,
-          totalUnclearedHours: 4.0,
-          removedAccounts: {
-            'funsho': ['Account 2'], // 2 hours removed, so basis = 6 - 2 = 4 hours
+      test('everyone named leaves the remainder unassignable, and says so', () {
+        final result = PayrollCalculator.calculate(
+          employees: _employees({'a': 40.0, 'b': 40.0}),
+          input: const PayrollInput(
+            exchangeRate: 1000,
+            salaryPoolUsd: 100,
+            totalUnclearedHours: 30,
+            mode: DistributionMode.mixed,
+            fixedDeductions: [
+              FixedDeduction(workerId: 'a', workerName: 'a', hours: 5),
+              FixedDeduction(workerId: 'b', workerName: 'b', hours: 5),
+            ],
+          ),
+        );
+
+        expect(
+          result.errors.any(
+            (e) => e.message.contains('No employee is left to absorb'),
+          ),
+          isTrue,
+          reason:
+              'silently dropping 20h of uncleared time would change the pay',
+        );
+      });
+
+      test('account-based lost hours exclusion reduces worker basis hours', () {
+        final funsho = PayrollEmployeeInput(
+          workerId: 'funsho',
+          workerName: 'Funsho',
+          actualHours: 6.0,
+          accountHours: const {
+            'Account 1': 3.0,
+            'Account 2': 2.0,
+            'Account 3': 1.0,
           },
-        ),
-      );
+        );
+        final timmy = const PayrollEmployeeInput(
+          workerId: 'timmy',
+          workerName: 'Timmy',
+          actualHours: 4.0,
+        );
 
-      // Funsho basis = 4h, Timmy basis = 4h. Total shareable = 8h.
-      // 4h lost hours split 50-50 (2h each).
-      expect(result.rows[0].allocatedLostHours, closeTo(2.0, 1e-9));
-      expect(result.rows[1].allocatedLostHours, closeTo(2.0, 1e-9));
-    });
-  });
+        final result = PayrollCalculator.calculate(
+          employees: [funsho, timmy],
+          input: const PayrollInput(
+            exchangeRate: 1000,
+            salaryPoolUsd: 100,
+            totalUnclearedHours: 4.0,
+            removedAccounts: {
+              'funsho': [
+                'Account 2',
+              ], // 2 hours removed, so basis = 6 - 2 = 4 hours
+            },
+          ),
+        );
+
+        // Funsho basis = 4h, Timmy basis = 4h. Total shareable = 8h.
+        // 4h lost hours split 50-50 (2h each).
+        expect(result.rows[0].allocatedLostHours, closeTo(2.0, 1e-9));
+        expect(result.rows[1].allocatedLostHours, closeTo(2.0, 1e-9));
+      });
+    },
+  );
 
   group('PayrollCalculator — mixed mode', () {
     test('takes fixed hours off the top, then spreads the remainder', () {

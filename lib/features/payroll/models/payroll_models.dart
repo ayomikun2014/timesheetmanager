@@ -287,7 +287,9 @@ class PayrollInput {
     Object.hashAll(fixedDeductions),
     Object.hashAll(excludedWorkerIds),
     Object.hashAll(
-      removedAccounts.entries.map((e) => Object.hash(e.key, Object.hashAll(e.value))),
+      removedAccounts.entries.map(
+        (e) => Object.hash(e.key, Object.hashAll(e.value)),
+      ),
     ),
   );
 
@@ -337,12 +339,13 @@ class PayrollInput {
   };
 
   factory PayrollInput.fromMap(Map<String, dynamic> map) {
-    final mapAccounts = ((map['removedAccounts'] ?? map['basisAccounts'] as Map?) ?? {}).map(
-      (key, value) => MapEntry(
-        key.toString(),
-        ((value as List<dynamic>?) ?? []).map((e) => e.toString()).toList(),
-      ),
-    );
+    final mapAccounts =
+        ((map['removedAccounts'] ?? map['basisAccounts'] as Map?) ?? {}).map(
+          (key, value) => MapEntry(
+            key.toString(),
+            ((value as List<dynamic>?) ?? []).map((e) => e.toString()).toList(),
+          ),
+        );
 
     return PayrollInput(
       exchangeRate: (map['exchangeRate'] as num?)?.toDouble() ?? 0.0,

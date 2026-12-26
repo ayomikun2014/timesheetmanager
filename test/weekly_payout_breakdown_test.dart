@@ -78,22 +78,26 @@ void main() {
       },
     );
 
-    test('flags a paid worker whose paystub is missing instead of counting 0', () {
-      final breakdown = WeeklyPayoutBreakdown.from(
-        paidWorkerIdsByWeek: {
-          '2026-W31': {'w1', 'w2'},
-        },
-        // w2 was marked paid but their paystub was deleted.
-        paystubs: [_stub(weekId: '2026-W31', workerId: 'w1', netPay: 1000)],
-      );
+    test(
+      'flags a paid worker whose paystub is missing instead of counting 0',
+      () {
+        final breakdown = WeeklyPayoutBreakdown.from(
+          paidWorkerIdsByWeek: {
+            '2026-W31': {'w1', 'w2'},
+          },
+          // w2 was marked paid but their paystub was deleted.
+          paystubs: [_stub(weekId: '2026-W31', workerId: 'w1', netPay: 1000)],
+        );
 
-      expect(breakdown.grandTotal, 1000);
-      expect(
-        breakdown.unaccountedWorkers,
-        1,
-        reason: 'a silent zero would understate the total with no explanation',
-      );
-    });
+        expect(breakdown.grandTotal, 1000);
+        expect(
+          breakdown.unaccountedWorkers,
+          1,
+          reason:
+              'a silent zero would understate the total with no explanation',
+        );
+      },
+    );
 
     test('never credits one week with another week\'s paystub', () {
       final breakdown = WeeklyPayoutBreakdown.from(
@@ -147,10 +151,11 @@ void main() {
         ],
       );
 
-      expect(
-        breakdown.weeks.map((w) => w.weekId),
-        ['2026-W31', '2026-W30', '2026-W29'],
-      );
+      expect(breakdown.weeks.map((w) => w.weekId), [
+        '2026-W31',
+        '2026-W30',
+        '2026-W29',
+      ]);
     });
 
     test('no payments recorded yields an empty, zeroed breakdown', () {

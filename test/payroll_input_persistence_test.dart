@@ -12,8 +12,7 @@ import 'package:timesheetmanager/features/projects/models/project_model.dart';
 /// period, and survive a fresh provider (a new browser, another device, or a
 /// re-login).
 class _FakeDb implements AbstractDatabaseService {
-  _FakeDb({Map<String, PayrollInput>? seed})
-    : store = {...?seed};
+  _FakeDb({Map<String, PayrollInput>? seed}) : store = {...?seed};
 
   /// Keyed by [PayrollScope.storageKey], the same way Firestore files them.
   final Map<String, PayrollInput> store;
@@ -194,23 +193,27 @@ void main() {
       expect(db.store[key('2026-W31')]!.exchangeRate, 1500);
     });
 
-    test('switching week flushes a pending edit instead of dropping it', () async {
-      final db = _FakeDb();
-      final provider = PayrollDistributionProvider(db: db);
-      addTearDown(provider.dispose);
+    test(
+      'switching week flushes a pending edit instead of dropping it',
+      () async {
+        final db = _FakeDb();
+        final provider = PayrollDistributionProvider(db: db);
+        addTearDown(provider.dispose);
 
-      await provider.watchPayrollInputFor(scope('2026-W31'));
-      provider.setExchangeRate(1500);
-      // Switch immediately, while the debounce timer is still pending.
-      await provider.watchPayrollInputFor(scope('2026-W32'));
+        await provider.watchPayrollInputFor(scope('2026-W31'));
+        provider.setExchangeRate(1500);
+        // Switch immediately, while the debounce timer is still pending.
+        await provider.watchPayrollInputFor(scope('2026-W32'));
 
-      expect(db.store[key('2026-W31')]?.exchangeRate, 1500);
-      expect(
-        db.store.containsKey(key('2026-W32')),
-        isFalse,
-        reason: "the outgoing week's edit must not be written to the new week",
-      );
-    });
+        expect(db.store[key('2026-W31')]?.exchangeRate, 1500);
+        expect(
+          db.store.containsKey(key('2026-W32')),
+          isFalse,
+          reason:
+              "the outgoing week's edit must not be written to the new week",
+        );
+      },
+    );
 
     test('save state reports failure so a lost edit is visible', () async {
       final db = _FakeDb()..failWrites = true;
@@ -328,23 +331,32 @@ void main() {
       expect(provider.input.exchangeRate, 1500);
     });
 
-    test('an echo of the figures already on screen does not bump the version', () async {
-      final db = _FakeDb();
-      final provider = PayrollDistributionProvider(db: db);
-      addTearDown(provider.dispose);
+    test(
+      'an echo of the figures already on screen does not bump the version',
+      () async {
+        final db = _FakeDb();
+        final provider = PayrollDistributionProvider(db: db);
+        addTearDown(provider.dispose);
 
-      await provider.watchPayrollInputFor(scope('2026-W31'));
-      db.pushRemote(scope('2026-W31'), const PayrollInput(exchangeRate: 1750));
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+        await provider.watchPayrollInputFor(scope('2026-W31'));
+        db.pushRemote(
+          scope('2026-W31'),
+          const PayrollInput(exchangeRate: 1750),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
 
-      final settled = provider.inputVersion;
-      // The same values arriving again must be recognised as unchanged,
-      // otherwise the screen would refill mid-typing.
-      db.pushRemote(scope('2026-W31'), const PayrollInput(exchangeRate: 1750));
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+        final settled = provider.inputVersion;
+        // The same values arriving again must be recognised as unchanged,
+        // otherwise the screen would refill mid-typing.
+        db.pushRemote(
+          scope('2026-W31'),
+          const PayrollInput(exchangeRate: 1750),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
 
-      expect(provider.inputVersion, settled);
-    });
+        expect(provider.inputVersion, settled);
+      },
+    );
   });
 
   group('PayrollInput value equality', () {

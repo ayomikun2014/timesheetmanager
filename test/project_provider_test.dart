@@ -136,10 +136,7 @@ void main() {
 
       expect(provider.currentPeriodFor('project-hedgehog')?.weeks, 1);
       expect(provider.currentPeriodFor('diamond')?.weeks, 2);
-      expect(
-        provider.currentPeriodFor('diamond')?.weekIds.length,
-        2,
-      );
+      expect(provider.currentPeriodFor('diamond')?.weekIds.length, 2);
     });
   });
 }

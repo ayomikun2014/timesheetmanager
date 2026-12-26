@@ -147,10 +147,7 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
         return;
       }
 
-      final uploaded = await storage.uploadImage(
-        file: file,
-        folder: 'logo',
-      );
+      final uploaded = await storage.uploadImage(file: file, folder: 'logo');
 
       final previous = _company.logoPath;
       if (previous.isNotEmpty && previous != uploaded.path) {
@@ -275,7 +272,9 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                             shape: const CircleBorder(),
                             elevation: 4,
                             child: InkWell(
-                              onTap: _isUploadingLogo ? null : _pickAndUploadLogo,
+                              onTap: _isUploadingLogo
+                                  ? null
+                                  : _pickAndUploadLogo,
                               customBorder: const CircleBorder(),
                               child: const Padding(
                                 padding: EdgeInsets.all(8.0),
@@ -361,7 +360,6 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
                     if (!_company.isComplete) ...[
                       Container(
                         padding: const EdgeInsets.all(12),
@@ -459,8 +457,9 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                       onChanged: (z) {
                         if (z != null) {
                           setState(
-                            () =>
-                                _company = _company.copyWith(scheduleTimeZone: z),
+                            () => _company = _company.copyWith(
+                              scheduleTimeZone: z,
+                            ),
                           );
                         }
                       },

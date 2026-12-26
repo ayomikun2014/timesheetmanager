@@ -212,7 +212,8 @@ class PayrollCalculator {
           .fold<double>(
             0.0,
             (sum, e) =>
-                sum + sanitize(e.eligibleHours(input.removedAccounts[e.workerId])),
+                sum +
+                sanitize(e.eligibleHours(input.removedAccounts[e.workerId])),
           );
 
       if (shareableHours <= 0) {
@@ -425,8 +426,6 @@ class PayrollCalculator {
     );
   }
 
-
-
   /// Splits [totalKobo] across [weights] so that the parts sum to exactly
   /// [totalKobo].
   ///
@@ -477,5 +476,3 @@ class PayrollCalculator {
     return value < 0 ? 0.0 : value;
   }
 }
-
-

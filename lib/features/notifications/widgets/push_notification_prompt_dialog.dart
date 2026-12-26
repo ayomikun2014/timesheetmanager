@@ -12,10 +12,7 @@ import '../../../shared/widgets/custom_button.dart';
 class PushNotificationPromptDialog extends StatefulWidget {
   final String recipientId;
 
-  const PushNotificationPromptDialog({
-    super.key,
-    required this.recipientId,
-  });
+  const PushNotificationPromptDialog({super.key, required this.recipientId});
 
   /// Shows the dialog and returns `true` if enabled, or `false` if dismissed or failed.
   static Future<bool> show(
@@ -46,8 +43,9 @@ class _PushNotificationPromptDialogState
       _errorMessage = null;
     });
 
-    final res = await PushNotificationService.instance
-        .requestAndRegister(widget.recipientId);
+    final res = await PushNotificationService.instance.requestAndRegister(
+      widget.recipientId,
+    );
 
     if (!mounted) return;
 

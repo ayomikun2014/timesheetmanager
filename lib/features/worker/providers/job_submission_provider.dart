@@ -23,7 +23,7 @@ class JobSubmissionProvider extends ChangeNotifier {
     final filtered = _allSubmissions
         .where((s) => s.weekId == _selectedWeekId)
         .toList();
-    
+
     // Maintain the same stable sort: Date descending, then Creation descending.
     return filtered..sort((a, b) {
       final dateCmp = b.date.compareTo(a.date);
@@ -68,22 +68,22 @@ class JobSubmissionProvider extends ChangeNotifier {
       all,
     ) {
       _allSubmissions = all;
-      
+
       final now = DateTime.now();
       final currentWeekId = WeekHelper.getWeekId(now);
       final ids = <String>{currentWeekId};
       for (final s in all) {
         ids.add(s.weekId);
       }
-      
+
       _availableWeekIds = ids.toList()
         ..sort(
-          (a, b) => WeekHelper.dateFromWeekId(b).compareTo(
-            WeekHelper.dateFromWeekId(a),
-          ),
+          (a, b) => WeekHelper.dateFromWeekId(
+            b,
+          ).compareTo(WeekHelper.dateFromWeekId(a)),
         );
 
-      // If the currently selected week was deleted or became empty, 
+      // If the currently selected week was deleted or became empty,
       // revert to the most recent available week.
       if (!_availableWeekIds.contains(_selectedWeekId)) {
         _selectedWeekId = _availableWeekIds.first;

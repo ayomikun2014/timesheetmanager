@@ -166,7 +166,8 @@ class AuthService {
         return {
           'worker': null,
           'isNew': false,
-          'error': 'This account has been suspended. Please contact your admin.',
+          'error':
+              'This account has been suspended. Please contact your admin.',
         };
       }
 
@@ -259,10 +260,7 @@ class AuthService {
     required String photoUrl,
     required String photoPath,
   }) async {
-    final updated = current.copyWith(
-      photoUrl: photoUrl,
-      photoPath: photoPath,
-    );
+    final updated = current.copyWith(photoUrl: photoUrl, photoPath: photoPath);
     await _db.updateWorker(updated);
     return updated;
   }

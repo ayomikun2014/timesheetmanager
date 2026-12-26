@@ -79,10 +79,7 @@ void main() {
       // Gross is the salary share, which the calculator has already reduced
       // for uncleared hours. Counting them again as a deduction would state
       // a gross the worker was never entitled to.
-      final r = _run(
-        deductionFee: 500,
-        unclearedHours: 10,
-      );
+      final r = _run(deductionFee: 500, unclearedHours: 10);
       final s = PaystubPayrollSnapshot.fromResult(
         row: r.row,
         summary: r.summary,
@@ -222,13 +219,12 @@ void main() {
   });
 
   group('PaystubEmployeeSnapshot payment details', () {
-    PaystubEmployeeSnapshot employee(String account) =>
-        PaystubEmployeeSnapshot(
-          workerId: 'w1',
-          fullLegalName: 'Funsho Ojo',
-          accountNumber: account,
-          bankName: 'Access Bank',
-        );
+    PaystubEmployeeSnapshot employee(String account) => PaystubEmployeeSnapshot(
+      workerId: 'w1',
+      fullLegalName: 'Funsho Ojo',
+      accountNumber: account,
+      bankName: 'Access Bank',
+    );
 
     test('only the last four digits are printable', () {
       expect(employee('0123456618').maskedAccountNumber, '****6618');
@@ -244,10 +240,7 @@ void main() {
     });
 
     test('the payment line pairs the bank with the masked account', () {
-      expect(
-        employee('0123456618').paymentMethodLabel,
-        'Access Bank ****6618',
-      );
+      expect(employee('0123456618').paymentMethodLabel, 'Access Bank ****6618');
     });
 
     test('the full number is still stored for the admin to pay from', () {
@@ -263,9 +256,12 @@ void main() {
       expect(PayrollFormat.money(1314.82, 'EUR'), '€1,314.82');
     });
 
-    test('an unknown currency is prefixed rather than given a wrong symbol', () {
-      expect(PayrollFormat.money(1314.82, 'KES'), 'KES 1,314.82');
-    });
+    test(
+      'an unknown currency is prefixed rather than given a wrong symbol',
+      () {
+        expect(PayrollFormat.money(1314.82, 'KES'), 'KES 1,314.82');
+      },
+    );
 
     test('a blank currency falls back to the app default', () {
       expect(PayrollFormat.money(10, ''), '₦10.00');

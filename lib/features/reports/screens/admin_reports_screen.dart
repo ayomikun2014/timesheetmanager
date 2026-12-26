@@ -514,7 +514,10 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                                             children: [
                                               UserAvatar(
                                                 name: displayName,
-                                                imageUrl: worker.photoUrl.isNotEmpty ? worker.photoUrl : null,
+                                                imageUrl:
+                                                    worker.photoUrl.isNotEmpty
+                                                    ? worker.photoUrl
+                                                    : null,
                                                 size: 30,
                                                 fontSize: 12,
                                               ),

@@ -72,9 +72,12 @@ class PushNotificationService {
     try {
       final settings = await FirebaseMessaging.instance
           .getNotificationSettings()
-          .timeout(const Duration(seconds: 5), onTimeout: () {
-        throw TimeoutException('getNotificationSettings timed out');
-      });
+          .timeout(
+            const Duration(seconds: 5),
+            onTimeout: () {
+              throw TimeoutException('getNotificationSettings timed out');
+            },
+          );
       switch (settings.authorizationStatus) {
         case AuthorizationStatus.authorized:
         case AuthorizationStatus.provisional:
@@ -116,16 +119,17 @@ class PushNotificationService {
         // exactly the "unavailable or timed out" false negative reported on
         // Edge. 30 seconds still guarantees this never hangs forever if the
         // browser truly never answers.
-        final String res = await () async {
-          try {
-            return await BrowserNotificationPermission.request();
-          } catch (_) {
-            return BrowserNotificationPermission.current;
-          }
-        }().timeout(
-          const Duration(seconds: 30),
-          onTimeout: () => BrowserNotificationPermission.current,
-        );
+        final String res =
+            await () async {
+              try {
+                return await BrowserNotificationPermission.request();
+              } catch (_) {
+                return BrowserNotificationPermission.current;
+              }
+            }().timeout(
+              const Duration(seconds: 30),
+              onTimeout: () => BrowserNotificationPermission.current,
+            );
 
         debugPrint('Push: requestPermission() = $res');
 
@@ -173,20 +177,22 @@ class PushNotificationService {
           await _db.saveDeviceToken(token: token, recipientId: recipientId);
 
           await _refreshSubscription?.cancel();
-          _refreshSubscription = FirebaseMessaging.instance.onTokenRefresh.listen((
-            fresh,
-          ) async {
-            final previous = _token;
-            _token = fresh;
-            try {
-              await _db.saveDeviceToken(token: fresh, recipientId: recipientId);
-              if (previous != null && previous != fresh) {
-                await _db.deleteDeviceToken(previous);
-              }
-            } catch (e) {
-              debugPrint('Push: token refresh not saved — $e');
-            }
-          });
+          _refreshSubscription = FirebaseMessaging.instance.onTokenRefresh
+              .listen((fresh) async {
+                final previous = _token;
+                _token = fresh;
+                try {
+                  await _db.saveDeviceToken(
+                    token: fresh,
+                    recipientId: recipientId,
+                  );
+                  if (previous != null && previous != fresh) {
+                    await _db.deleteDeviceToken(previous);
+                  }
+                } catch (e) {
+                  debugPrint('Push: token refresh not saved — $e');
+                }
+              });
         }
       } catch (e) {
         debugPrint('Push: async registration failed — $e');

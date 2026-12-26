@@ -154,8 +154,10 @@ void main() {
       final w1 = rows.firstWhere((r) => r['worker'].workerId == 'w1');
 
       expect(w1['actualHours'], 1.0);
-      expect(provider.hoursFormattedForPeriod(scopeFor(hedgehog, '2026-W31')),
-          '1h 30m');
+      expect(
+        provider.hoursFormattedForPeriod(scopeFor(hedgehog, '2026-W31')),
+        '1h 30m',
+      );
     });
 
     test('submissions are filtered by project as well as period', () async {
@@ -271,10 +273,10 @@ void main() {
       final provider = await _providerWith(orphanDb);
       addTearDown(provider.dispose);
 
-      final orphans = provider.submissionsWithUnknownProject(
-        [hedgehog, diamond],
-        PayPeriod.forDate(hedgehog, _mondayOf('2026-W31')).weekIds,
-      );
+      final orphans = provider.submissionsWithUnknownProject([
+        hedgehog,
+        diamond,
+      ], PayPeriod.forDate(hedgehog, _mondayOf('2026-W31')).weekIds);
 
       expect(orphans.length, 1);
       expect(orphans.single.project, 'Deleted Thing');

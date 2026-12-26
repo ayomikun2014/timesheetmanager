@@ -193,7 +193,8 @@ class ExcludedWorkersCard extends StatelessWidget {
                         ),
                     ],
                     onChanged: (id) {
-                      if (id != null) payroll.setExcludedFromLostHours(id, true);
+                      if (id != null)
+                        payroll.setExcludedFromLostHours(id, true);
                     },
                   ),
                 ),
@@ -242,12 +243,15 @@ class AccountLostHoursCard extends StatelessWidget {
         .toList();
     final worker = _selectedFrom(withAccounts);
 
-    final markedItems = <({
-      PayrollEmployeeInput worker,
-      String accountName,
-      double accountHours,
-      double eligibleBasis,
-    })>[];
+    final markedItems =
+        <
+          ({
+            PayrollEmployeeInput worker,
+            String accountName,
+            double accountHours,
+            double eligibleBasis,
+          })
+        >[];
 
     for (final emp in employees) {
       final removed = payroll.removedAccountsFor(emp.workerId);
@@ -265,7 +269,10 @@ class AccountLostHoursCard extends StatelessWidget {
       }
     }
 
-    final workerCount = markedItems.map((i) => i.worker.workerId).toSet().length;
+    final workerCount = markedItems
+        .map((i) => i.worker.workerId)
+        .toSet()
+        .length;
 
     final String cardSubtitle;
     if (markedItems.isEmpty) {
@@ -273,17 +280,22 @@ class AccountLostHoursCard extends StatelessWidget {
           ? 'No account hours marked for exclusion'
           : worker.workerName;
     } else {
-      cardSubtitle = '${markedItems.length} marked account ${markedItems.length == 1 ? "exemption" : "exemptions"} '
+      cardSubtitle =
+          '${markedItems.length} marked account ${markedItems.length == 1 ? "exemption" : "exemptions"} '
           '($workerCount ${workerCount == 1 ? "worker" : "workers"})';
     }
 
-    final excludedElsewhere = worker != null &&
+    final excludedElsewhere =
+        worker != null &&
         payroll.input.excludedWorkerIds.contains(worker.workerId);
-    final fixedElsewhere = worker != null &&
-        payroll.input.fixedDeductions
-            .any((d) => d.workerId == worker.workerId && d.hours > 0);
+    final fixedElsewhere =
+        worker != null &&
+        payroll.input.fixedDeductions.any(
+          (d) => d.workerId == worker.workerId && d.hours > 0,
+        );
 
-    final activeWorkerId = withAccounts.any((e) => e.workerId == worker?.workerId)
+    final activeWorkerId =
+        withAccounts.any((e) => e.workerId == worker?.workerId)
         ? worker?.workerId
         : null;
 
@@ -324,7 +336,9 @@ class AccountLostHoursCard extends StatelessWidget {
               const SizedBox(height: 8),
               for (final item in markedItems)
                 _MarkedAccountTile(
-                  key: ValueKey('marked|${item.worker.workerId}|${item.accountName}'),
+                  key: ValueKey(
+                    'marked|${item.worker.workerId}|${item.accountName}',
+                  ),
                   workerName: item.worker.workerName,
                   accountName: item.accountName,
                   accountHours: item.accountHours,
@@ -375,13 +389,15 @@ class AccountLostHoursCard extends StatelessWidget {
                 if (excludedElsewhere) ...[
                   const SizedBox(height: 12),
                   _NoticeBanner(
-                    text: '${worker.workerName} is excluded from lost hours '
+                    text:
+                        '${worker.workerName} is excluded from lost hours '
                         '(see the card above), so they take no share of lost hours.',
                   ),
                 ] else if (fixedElsewhere) ...[
                   const SizedBox(height: 12),
                   _NoticeBanner(
-                    text: '${worker.workerName} has fixed lost hours assigned, '
+                    text:
+                        '${worker.workerName} has fixed lost hours assigned, '
                         'so they take no share of the remaining lost hours.',
                   ),
                 ],
@@ -394,11 +410,12 @@ class AccountLostHoursCard extends StatelessWidget {
                     isRemoved: payroll
                         .removedAccountsFor(worker.workerId)
                         .contains(entry.key),
-                    onRemovedChanged: (removed) => payroll.setAccountRemovedFromLostHours(
-                      worker.workerId,
-                      entry.key,
-                      removed,
-                    ),
+                    onRemovedChanged: (removed) =>
+                        payroll.setAccountRemovedFromLostHours(
+                          worker.workerId,
+                          entry.key,
+                          removed,
+                        ),
                   ),
               ],
             ],
@@ -436,9 +453,7 @@ class _MarkedAccountTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppTheme.primary.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: AppTheme.primary.withValues(alpha: 0.25),
-        ),
+        border: Border.all(color: AppTheme.primary.withValues(alpha: 0.25)),
       ),
       child: Material(
         color: Colors.transparent,
@@ -450,7 +465,10 @@ class _MarkedAccountTile extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: AppTheme.primary,
                     borderRadius: BorderRadius.circular(6),
@@ -494,7 +512,10 @@ class _MarkedAccountTile extends StatelessWidget {
                   color: AppTheme.textSecondary,
                   tooltip: 'Unmark account',
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                  constraints: const BoxConstraints(
+                    minWidth: 32,
+                    minHeight: 32,
+                  ),
                   onPressed: onUnmark,
                 ),
               ],
@@ -530,7 +551,9 @@ class AccountLostHoursRow extends StatelessWidget {
           color: AppTheme.surfaceAlt,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: isRemoved ? AppTheme.warning.withValues(alpha: 0.5) : AppTheme.cardBorder,
+            color: isRemoved
+                ? AppTheme.warning.withValues(alpha: 0.5)
+                : AppTheme.cardBorder,
           ),
         ),
         child: Row(
@@ -567,7 +590,10 @@ class AccountLostHoursRow extends StatelessWidget {
                 onTap: () => onRemovedChanged(!isRemoved),
                 borderRadius: BorderRadius.circular(6),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

@@ -24,7 +24,10 @@ PaystubModel _paystub({
     workerId: 'w1',
     generatedAt: DateTime(2026, 8, 6),
     generatedBy: 'Administrator',
-    companySnapshot: const CompanyProfileModel(name: 'Funtech', currency: 'NGN'),
+    companySnapshot: const CompanyProfileModel(
+      name: 'Funtech',
+      currency: 'NGN',
+    ),
     employeeSnapshot: PaystubEmployeeSnapshot(
       workerId: 'w1',
       fullLegalName: 'Ogunfolajin Funsho Ojo',
@@ -58,9 +61,7 @@ Future<void> _pump(WidgetTester tester, PaystubModel paystub) async {
   await tester.pumpWidget(
     MaterialApp(
       home: Scaffold(
-        body: SingleChildScrollView(
-          child: PaymentHistoryRow(paystub: paystub),
-        ),
+        body: SingleChildScrollView(child: PaymentHistoryRow(paystub: paystub)),
       ),
     ),
   );

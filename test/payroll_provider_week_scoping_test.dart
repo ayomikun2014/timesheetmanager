@@ -128,11 +128,7 @@ void main() {
           .where((r) => (r['submissions'] as List).isNotEmpty)
           .toList();
 
-      expect(
-        withWork.length,
-        1,
-        reason: 'only w1 worked in week B',
-      );
+      expect(withWork.length, 1, reason: 'only w1 worked in week B');
       expect(withWork.single['actualHours'], 0.5);
     });
 
@@ -148,22 +144,19 @@ void main() {
       ]);
     });
 
-    test(
-      'reading one week never mutates what another week reports — the '
-      'cross-screen bug this replaced',
-      () async {
-        final provider = await _providerWith(db);
-        addTearDown(provider.dispose);
+    test('reading one week never mutates what another week reports — the '
+        'cross-screen bug this replaced', () async {
+      final provider = await _providerWith(db);
+      addTearDown(provider.dispose);
 
-        final beforeA = provider.jobsTotalForWeek(weekA);
-        // Simulates another screen browsing a different week.
-        provider.jobsTotalForWeek(weekB);
-        provider.submissionsForWeek(weekB);
-        provider.accountHoursForWeek(weekB);
+      final beforeA = provider.jobsTotalForWeek(weekA);
+      // Simulates another screen browsing a different week.
+      provider.jobsTotalForWeek(weekB);
+      provider.submissionsForWeek(weekB);
+      provider.accountHoursForWeek(weekB);
 
-        expect(provider.jobsTotalForWeek(weekA), beforeA);
-      },
-    );
+      expect(provider.jobsTotalForWeek(weekA), beforeA);
+    });
 
     test('an unknown week reports empty rather than throwing', () async {
       final provider = await _providerWith(db);

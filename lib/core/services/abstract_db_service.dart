@@ -122,10 +122,7 @@ abstract class AbstractDatabaseService {
   /// Every paystub already issued to [workerId] whose pay date falls in
   /// [year] — the running total a new payslip's year-to-date column builds
   /// on. Ordered oldest first.
-  Future<List<PaystubModel>> getWorkerPaystubsInYear(
-    String workerId,
-    int year,
-  );
+  Future<List<PaystubModel>> getWorkerPaystubsInYear(String workerId, int year);
 
   // Company profile
   /// The employer details shown on paystubs, reports and app branding.
@@ -286,18 +283,9 @@ enum ClearableData {
     'Issued paystubs',
     "Workers lose access to every payslip already in their history.",
   ),
-  schedules(
-    'Working schedule',
-    'Every standing shift on the schedule board.',
-  ),
-  notifications(
-    'Notifications',
-    'The admin and worker notification inboxes.',
-  ),
-  broadcasts(
-    'Broadcasts',
-    'All broadcast messages and user view history.',
-  ),
+  schedules('Working schedule', 'Every standing shift on the schedule board.'),
+  notifications('Notifications', 'The admin and worker notification inboxes.'),
+  broadcasts('Broadcasts', 'All broadcast messages and user view history.'),
   auditLogs('Audit logs', 'The activity trail of who did what, and when.');
 
   final String label;

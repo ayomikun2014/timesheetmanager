@@ -181,12 +181,6 @@ class ProjectModel {
       other.colorValue == colorValue;
 
   @override
-  int get hashCode => Object.hash(
-    projectId,
-    name,
-    payCycle,
-    anchorMonday,
-    active,
-    colorValue,
-  );
+  int get hashCode =>
+      Object.hash(projectId, name, payCycle, anchorMonday, active, colorValue);
 }
